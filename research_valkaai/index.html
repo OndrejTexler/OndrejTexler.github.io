@@ -95,20 +95,77 @@
 		.dark .nav-link.active { color: #8EA3FF; }
 		.nav-link.active::after { opacity: 1; }
 
-		/* ---------- Research direction: Text-to-Speech (teaser · abstract · method figure) ---------- */
-		/* Three signal paths share one colour code across the audio players and the figure:
-		   text = ink, voice reference = orange, generated frames = blue. */
-		#tts {
+		/* ---------- Research directions: shared by the one-screen blocks (teaser · abstract · method figure) ---------- */
+		/* A block marked .rd uses one colour code across its teaser and its figure:
+		   ink = the signal that drives generation, orange = the reference that is encoded once, blue = what the model generates step by step. */
+		.rd {
 			--t-ink: #121212; --t-on-ink: #F7F6F2; --t-muted: #5E5D58; --t-line: #B8B6AF; --t-surface: #FFFFFF;
-			--t-voice: #DB7400; --t-voice-ink: #A85800; --t-loop: #345CFF; --t-on-c: #FFFFFF;
+			--t-ref: #DB7400; --t-ref-ink: #A85800; --t-loop: #345CFF; --t-on-c: #FFFFFF;
 			--t-loop-tint: rgba(52, 92, 255, 0.05); --t-text: rgba(18, 18, 18, 0.8); --t-rule: #DFDDD7;
 		}
-		.dark #tts {
+		.dark .rd {
 			--t-ink: #F7F6F2; --t-on-ink: #121212; --t-muted: #B8B6AF; --t-line: #5E5D58; --t-surface: #262625;
-			--t-voice: #FF9100; --t-voice-ink: #FFA733; --t-loop: #8EA3FF; --t-on-c: #121212;
+			--t-ref: #FF9100; --t-ref-ink: #FFA733; --t-loop: #8EA3FF; --t-on-c: #121212;
 			--t-loop-tint: rgba(142, 163, 255, 0.07); --t-text: #DFDDD7; --t-rule: rgba(247, 246, 242, 0.1);
 		}
-		.tts-label { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+		.rd-label { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+		/* Method figure */
+		.rd-fig text { fill: var(--t-ink); font-size: 13px; font-weight: 500; }
+		.rd-fig .sub { fill: var(--t-muted); font-size: 10.5px; font-weight: 400; }
+		.rd-fig .wl { font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+		.rd-fig .t-ref { fill: var(--t-ref-ink); }
+		.rd-fig .t-loop { fill: var(--t-loop); }
+		.rd-fig .box { fill: var(--t-surface); stroke: var(--t-line); stroke-width: 1.25; transition: stroke .25s, stroke-width .25s; }
+		.rd-fig .box.on { stroke: var(--on, var(--t-ink)); stroke-width: 2.25; }
+		.rd-fig .wire { fill: none; stroke-width: 1.75; }
+		.rd-fig .w-ink { stroke: var(--t-ink); }
+		.rd-fig .w-ref { stroke: var(--t-ref); }
+		.rd-fig .w-loop { stroke: var(--t-loop); }
+		.rd-fig .m-ink { fill: var(--t-ink); }
+		.rd-fig .m-ref { fill: var(--t-ref); }
+		.rd-fig .m-loop { fill: var(--t-loop); }
+		.rd-fig .route { fill: none; stroke: none; }
+		.rd-fig .dot { stroke: var(--t-surface); stroke-width: 2; }
+		.rd-fig .cell { fill: var(--t-surface); stroke: var(--t-loop); stroke-width: 1.25; transition: fill .15s; }
+		.rd-fig .cell.on { fill: var(--t-loop); }
+		.rd-fig .loop-region { fill: var(--t-loop-tint); stroke: var(--t-loop); stroke-opacity: 0.5; stroke-width: 1; stroke-dasharray: 4 4; }
+
+		/* Buttons under an abstract and the modal dialogs they open */
+		.rd .rd-more { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+		.rd .rd-more-btn { border: 1px solid var(--t-line); border-radius: 9999px; padding: 7px 16px; background: transparent; color: var(--t-ink); font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: border-color .15s, color .15s; }
+		.rd .rd-more-btn:hover { border-color: var(--t-loop); color: var(--t-loop); }
+		.rd .rd-more-btn:focus-visible, .rd .rd-modal-close:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
+		.rd .rd-modal { width: min(64rem, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--t-surface); color: var(--t-text); box-shadow: 0 0 0 1px var(--t-rule), 0 24px 64px rgba(0, 0, 0, 0.35); overflow: hidden; font-size: 14px; line-height: 1.6; }
+		.rd .rd-modal.narrow { width: min(46rem, calc(100vw - 32px)); }
+		.rd .rd-modal[open] { display: flex; flex-direction: column; }
+		.rd .rd-modal::backdrop { background: rgba(18, 18, 18, 0.6); }
+		.rd .rd-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--t-rule); }
+		.rd .rd-modal-head .rd-label { margin: 0; color: var(--t-loop); }
+		.rd .rd-modal-head h3 { margin: 4px 0 0; font: 600 20px/1.3 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); text-wrap: balance; }
+		.rd .rd-modal-close { flex-shrink: 0; width: 32px; height: 32px; border: 1px solid var(--t-rule); border-radius: 9999px; background: transparent; color: var(--t-muted); font-size: 18px; line-height: 1; cursor: pointer; }
+		.rd .rd-modal-close:hover { border-color: var(--t-ink); color: var(--t-ink); }
+		.rd .rd-modal-body { overflow-y: auto; padding: 20px 24px 24px; outline: none; }
+		.rd .rd-modal-body p { margin: 0; }
+		.rd .rd-modal-body > p { max-width: 76ch; }
+		.rd .rd-modal h4 { margin: 0; font: 600 15px/1.35 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); }
+		.rd .rd-modal b { font-weight: 600; color: var(--t-ink); }
+		.rd .rd-notes-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--t-rule); }
+		.rd .rd-notes { list-style: disc; margin: 10px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; max-width: 84ch; font-size: 13px; line-height: 1.55; }
+		/* Bar rows inside a dialog: --name is the width of the label column, --f the position of the reference line (0 to 1) */
+		.rd .rd-bars { position: relative; margin-top: 8px; padding-top: 18px; display: grid; gap: 2px; }
+		.rd .rd-bar-row { display: grid; grid-template-columns: var(--name, 84px) 1fr 54px; align-items: center; column-gap: 8px; height: 22px; border-radius: 4px; font-size: 12px; color: var(--t-muted); }
+		.rd .rd-bar-row:hover { background: var(--t-loop-tint); }
+		.rd .rd-bar-row .name { text-align: right; white-space: nowrap; }
+		.rd .rd-bar-row .bar { display: block; height: 14px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--t-line); }
+		.rd .rd-bar-row .val { font-variant-numeric: tabular-nums; color: var(--t-ink); }
+		.rd .rd-bar-row.me { font-weight: 600; color: var(--t-ink); }
+		.rd .rd-bar-row.me .bar { background: var(--t-loop); }
+		.rd .rd-ref { position: absolute; top: 0; bottom: 0; left: calc(var(--name, 84px) + 8px + (100% - var(--name, 84px) - 70px) * var(--f)); border-left: 1px dashed var(--t-ink); pointer-events: none; }
+		.rd .rd-ref span { position: absolute; top: 0; right: 5px; white-space: nowrap; font-size: 11px; line-height: 14px; color: var(--t-ink); }
+
+		/* ---------- Research direction: Text-to-Speech ---------- */
+		/* text = ink, voice reference = orange, generated frames = blue */
 		.tts-track { border-left: 2px solid var(--c); padding-left: 14px; }
 		#tts .tts-chip { border: 1px solid var(--t-line); border-radius: 9999px; padding: 3px 11px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--t-ink); transition: background-color .15s, border-color .15s, color .15s; }
 		#tts .tts-chip:hover { border-color: var(--t-ink); }
@@ -122,48 +179,8 @@
 		.tts-wave rect.on { fill-opacity: 1; }
 		.tts-time { flex-shrink: 0; width: 72px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--t-muted); }
 		#tts .tts-chip:focus-visible, #tts .tts-play:focus-visible, #tts .tts-wave:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
-
-		.tts-fig text { fill: var(--t-ink); font-size: 13px; font-weight: 500; }
-		.tts-fig .sub { fill: var(--t-muted); font-size: 10.5px; font-weight: 400; }
-		.tts-fig .wl { font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
-		.tts-fig .t-voice { fill: var(--t-voice-ink); }
-		.tts-fig .t-loop { fill: var(--t-loop); }
-		.tts-fig .box { fill: var(--t-surface); stroke: var(--t-line); stroke-width: 1.25; transition: stroke .25s, stroke-width .25s; }
-		.tts-fig .box.on { stroke: var(--on, var(--t-ink)); stroke-width: 2.25; }
-		.tts-fig .wire { fill: none; stroke-width: 1.75; }
-		.tts-fig .w-text { stroke: var(--t-ink); }
-		.tts-fig .w-voice { stroke: var(--t-voice); }
-		.tts-fig .w-loop { stroke: var(--t-loop); }
-		.tts-fig .m-text { fill: var(--t-ink); }
-		.tts-fig .m-voice { fill: var(--t-voice); }
-		.tts-fig .m-loop { fill: var(--t-loop); }
-		.tts-fig .route { fill: none; stroke: none; }
-		.tts-fig .dot { stroke: var(--t-surface); stroke-width: 2; }
-		.tts-fig .cell { fill: var(--t-surface); stroke: var(--t-loop); stroke-width: 1.25; transition: fill .15s; }
-		.tts-fig .cell.on { fill: var(--t-loop); }
-		.tts-fig .wavebar { fill: var(--t-loop); fill-opacity: 0.18; transition: fill-opacity .2s; }
-			.tts-fig .wavebar.on { fill-opacity: 1; }
-		.tts-fig .loop-region { fill: var(--t-loop-tint); stroke: var(--t-loop); stroke-opacity: 0.5; stroke-width: 1; stroke-dasharray: 4 4; }
-
-		/* TTS: "Training Details" / "Evaluation" buttons and their modal dialogs */
-		#tts .tts-more { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-		#tts .tts-more-btn { border: 1px solid var(--t-line); border-radius: 9999px; padding: 7px 16px; background: transparent; color: var(--t-ink); font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: border-color .15s, color .15s; }
-		#tts .tts-more-btn:hover { border-color: var(--t-loop); color: var(--t-loop); }
-		#tts .tts-more-btn:focus-visible, #tts .tts-modal-close:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
-		#tts .tts-modal { width: min(64rem, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--t-surface); color: var(--t-text); box-shadow: 0 0 0 1px var(--t-rule), 0 24px 64px rgba(0, 0, 0, 0.35); overflow: hidden; font-size: 14px; line-height: 1.6; }
-		#tts .tts-modal.narrow { width: min(46rem, calc(100vw - 32px)); }
-		#tts .tts-modal[open] { display: flex; flex-direction: column; }
-		#tts .tts-modal::backdrop { background: rgba(18, 18, 18, 0.6); }
-		#tts .tts-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--t-rule); }
-		#tts .tts-modal-head .tts-label { margin: 0; color: var(--t-loop); }
-		#tts .tts-modal-head h3 { margin: 4px 0 0; font: 600 20px/1.3 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); text-wrap: balance; }
-		#tts .tts-modal-close { flex-shrink: 0; width: 32px; height: 32px; border: 1px solid var(--t-rule); border-radius: 9999px; background: transparent; color: var(--t-muted); font-size: 18px; line-height: 1; cursor: pointer; }
-		#tts .tts-modal-close:hover { border-color: var(--t-ink); color: var(--t-ink); }
-		#tts .tts-modal-body { overflow-y: auto; padding: 20px 24px 24px; outline: none; }
-		#tts .tts-modal-body p { margin: 0; }
-		#tts .tts-modal-body > p { max-width: 76ch; }
-		#tts .tts-modal h4 { margin: 0; font: 600 15px/1.35 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); }
-		#tts .tts-modal b { font-weight: 600; color: var(--t-ink); }
+		.rd-fig .wavebar { fill: var(--t-loop); fill-opacity: 0.18; transition: fill-opacity .2s; }
+		.rd-fig .wavebar.on { fill-opacity: 1; }
 		#tts .tts-stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; counter-reset: stage; }
 		#tts .tts-stages li { counter-increment: stage; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--t-loop); padding-top: 12px; }
 		#tts .tts-stages li::before { content: 'Stage ' counter(stage); font: 600 11px/1.5 'Space Grotesk', 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
@@ -171,19 +188,22 @@
 		#tts .tts-chart { min-width: 0; }
 		#tts .tts-chart h4 { min-height: 2.7em; }
 		#tts .tts-chart-sub { margin-top: 2px; min-height: 2.9em; font-size: 12px; line-height: 1.45; color: var(--t-muted); }
-		#tts .tts-bars { position: relative; margin-top: 8px; padding-top: 18px; display: grid; gap: 2px; }
-		#tts .tts-bar-row { display: grid; grid-template-columns: 84px 1fr 54px; align-items: center; column-gap: 8px; height: 22px; border-radius: 4px; font-size: 12px; color: var(--t-muted); }
-		#tts .tts-bar-row:hover { background: var(--t-loop-tint); }
-		#tts .tts-bar-row .name { text-align: right; white-space: nowrap; }
-		#tts .tts-bar-row .bar { display: block; height: 14px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--t-line); }
-		#tts .tts-bar-row .val { font-variant-numeric: tabular-nums; color: var(--t-ink); }
-		#tts .tts-bar-row.me { font-weight: 600; color: var(--t-ink); }
-		#tts .tts-bar-row.me .bar { background: var(--t-loop); }
-		#tts .tts-ref { position: absolute; top: 0; bottom: 0; left: calc(92px + (100% - 154px) * var(--f)); border-left: 1px dashed var(--t-ink); pointer-events: none; }
-		#tts .tts-ref span { position: absolute; top: 0; right: 5px; white-space: nowrap; font-size: 11px; line-height: 14px; color: var(--t-ink); }
-		#tts .tts-notes-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--t-rule); }
-		#tts .tts-notes { list-style: disc; margin: 10px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; max-width: 84ch; font-size: 13px; line-height: 1.55; }
-		@media (prefers-reduced-motion: reduce) { .tts-fig .box, .tts-fig .cell, .tts-fig .wavebar, .tts-wave rect, #tts .tts-play, #tts .tts-chip { transition: none; } }
+
+		/* ---------- Research direction: Video Rendering via DiT ---------- */
+		/* driving signals (audio, motion, objects) = ink, reference image = orange, generated video blocks = blue */
+		#dit .dit-stage { position: relative; overflow: hidden; border-radius: 10px; background: #000; aspect-ratio: 1920 / 1088; }
+		#dit .dit-stage video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+		#dit .dit-hud { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+		#dit .dit-hud > span { border-radius: 6px; background: rgba(18, 18, 18, 0.62); padding: 2px 8px; font-size: 11px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; color: #F7F6F2; }
+		#dit .dit-ctrl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+		#dit .dit-ctrl button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: rgba(18, 18, 18, 0.62); color: #F7F6F2; font-size: 12px; transition: background-color .15s; }
+		#dit .dit-ctrl button:hover { background: rgba(18, 18, 18, 0.9); }
+		#dit .dit-ctrl button:focus-visible { outline: 2px solid #F7F6F2; outline-offset: 2px; }
+		#dit .dit-pipe { display: block; width: 100%; height: 68px; }
+		#dit .rd-bar-row .bar { background: var(--t-loop); }
+		#dit .rd-bar-row .bar.ink { background: var(--t-ink); }
+
+		@media (prefers-reduced-motion: reduce) { .rd-fig .box, .rd-fig .cell, .rd-fig .wavebar, .tts-wave rect, #tts .tts-play, #tts .tts-chip, #dit .dit-ctrl button { transition: none; } }
 	</style>
 </head>
 
@@ -412,17 +432,222 @@
 
 			<div class="grid gap-6 md:grid-cols-3">
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3 lg:flex-row">
-					<div class="relative aspect-video overflow-hidden bg-valka-black lg:w-2/3 lg:shrink-0">
-						<video src="res/dit_rendering.mp4" autoplay muted loop playsinline class="h-full w-full object-cover"></video>
-					</div>
-					<div class="flex flex-1 flex-col p-6 lg:justify-center lg:p-8">
-						<h3 class="font-display text-lg font-semibold text-valka-black dark:text-valka-white">Human-centric Video Rendering via DiT</h3>
-						<p class="mt-2 text-sm leading-relaxed">Diffusion-Transformer-based synthesis of photorealistic human video with pixel-precise spatial conditioning.</p>
-						<div class="mt-4 flex flex-wrap gap-2">
-							<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">3 patents pending</span>
+				<!-- ===== Human-centric Video Rendering via DiT: one screen = teaser (watch) · abstract · method figure ===== -->
+				<article id="dit" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0 flex-1 basis-[26rem]">
+								<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+									<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Human-centric Video Rendering via <span class="normal-case">DiT</span></h3>
+									<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">3 patents pending</span>
+								</div>
+								<p class="mt-1 text-sm leading-relaxed [text-wrap:balance]">Diffusion-Transformer-based synthesis of photorealistic human video with pixel-precise spatial conditioning.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.25rem)] sm:gap-x-6">
+								<div class="flex flex-col" title="Four NVIDIA B300, one pipeline stage per GPU. A finished block of 12 frames leaves the pipeline every 438 ms (median), which is 27.4 frames per second.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">at 1920×1088, on four NVIDIA B300</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">27.4<span class="text-base">&nbsp;fps</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">denoising steps per block of 12 frames</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">2<span class="text-base">&nbsp;steps</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">streamed output, unbounded length</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">1080<span class="text-base">p</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: a recorded stream and the four-GPU pipeline that produced it -->
+							<section aria-label="Video sample" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">A recorded stream, played back at the speed it was generated.</p>
+								</div>
+								<div class="dit-stage">
+									<video id="ditVideo" src="res/dit/streaming_teaser_1080p.mp4" poster="res/dit/streaming_teaser_1080p.jpg" muted loop playsinline preload="metadata" aria-label="Generated video of a dealer at a blackjack table"></video>
+									<div class="dit-hud"><span>block <span id="ditBlock">1</span></span><span>27.4 fps · 4× NVIDIA B300</span></div>
+									<div class="dit-ctrl">
+										<button id="ditPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
+										<button id="ditSound" type="button" aria-label="Turn sound on"><i class="fas fa-volume-xmark"></i></button>
+									</div>
+								</div>
+								<canvas id="ditPipe" class="dit-pipe" role="img" aria-label="Timeline of the four pipeline stages, one per GPU: VAE encoding, the first denoising step, the second denoising step and VAE decoding. Each bar is one block of 12 frames, and the stages work on consecutive blocks at the same time."></canvas>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									Video diffusion transformers synthesize photorealistic people, but they generate a fixed-length clip in one pass, with full attention across frames and many denoising steps.
+									A live presenter instead needs an unbounded stream that follows its audio and motion signals with low latency and keeps a stable identity.
+									We convert a pretrained audio- and pose-conditioned video DiT into a <span class="font-semibold text-valka-black dark:text-valka-white">block-causal generator</span> that streams 1080p video block by block.
+									Each block attends to the reference image, a persistent attention sink for identity and scene, and to a short rolling KV cache of recent output, so memory stays constant regardless of stream length.
+									We fine-tune the model to <span class="font-semibold text-valka-black dark:text-valka-white">two denoising steps on its own rollouts</span>, in the spirit of Self Forcing [Huang et al. 2025]: it sees the same imperfect history in training as at inference, which suppresses drift over long streams.
+								At inference, encoding, both denoising steps and decoding run concurrently on four GPUs.
+								</p>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="ditInference">Inference Details</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="ditFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 232" role="img" aria-labelledby="ditFigCap">
+											<defs>
+												<marker id="ditArInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ditArRef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ditArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every block -->
+											<rect class="loop-region" x="344" y="4" width="514" height="214" rx="10"/>
+											<text class="wl t-loop" x="358" y="21">block-causal streaming DiT<tspan id="ditBlockR"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-ref" x1="872" y1="13" x2="896" y2="13"/><text class="sub" x="904" y="16.5">Reference: once per stream</text>
+											<line class="wire w-ink" x1="872" y1="31" x2="896" y2="31"/><text class="sub" x="904" y="34.5">Conditions: once per block</text>
+											<line class="wire w-loop" x1="872" y1="49" x2="896" y2="49"/><text class="sub" x="904" y="52.5">Video: block after block</text>
+
+											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-ref" d="M166 51 H199" marker-end="url(#ditArRef)"/>
+											<path class="wire w-ref" d="M320 51 H359" marker-end="url(#ditArRef)"/>
+											<path class="wire w-ref" d="M450 72 V115" marker-end="url(#ditArRef)"/>
+											<path class="wire w-ref" d="M450 86 H716 V115" marker-end="url(#ditArRef)"/>
+											<circle class="m-ref" cx="450" cy="86" r="3"/>
+											<path class="wire w-loop" d="M732 72 V115" marker-end="url(#ditArLoop)"/>
+											<path class="wire w-loop" d="M732 99 H484 V115" marker-end="url(#ditArLoop)"/>
+											<circle class="m-loop" cx="732" cy="99" r="3"/>
+											<path class="wire w-ink" d="M166 105 H199" marker-end="url(#ditArInk)"/>
+											<path class="wire w-ink" d="M166 149 H199" marker-end="url(#ditArInk)"/>
+											<path class="wire w-ink" d="M166 193 H199" marker-end="url(#ditArInk)"/>
+											<path class="wire w-ink" d="M320 144 H359" marker-end="url(#ditArInk)"/>
+											<path class="wire w-ink" d="M332 144 V196 H740 V173" marker-end="url(#ditArInk)"/>
+											<circle class="m-ink" cx="332" cy="144" r="3"/>
+											<path class="wire w-loop" d="M540 144 H649" marker-end="url(#ditArLoop)"/>
+											<path class="wire w-loop" d="M830 144 H899" marker-end="url(#ditArLoop)"/>
+											<path class="wire w-loop" d="M844 144 V51 H815" marker-end="url(#ditArLoop)"/>
+											<circle class="m-loop" cx="844" cy="144" r="3"/>
+											<path class="wire w-loop" d="M960 172 V189" marker-end="url(#ditArLoop)"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="ditRRef" d="M166 51 H360"/>
+											<path class="route" id="ditRAudio" d="M166 105 H200"/>
+											<path class="route" id="ditRMotion" d="M166 149 H200"/>
+											<path class="route" id="ditRObject" d="M166 193 H200"/>
+											<path class="route" id="ditRCond1" d="M320 144 H360"/>
+											<path class="route" id="ditRCond2" d="M320 144 H332 V196 H740 V172"/>
+											<path class="route" id="ditRSink1" d="M450 72 V116"/>
+											<path class="route" id="ditRSink2" d="M450 72 V86 H716 V116"/>
+											<path class="route" id="ditRCache1" d="M732 72 V99 H484 V116"/>
+											<path class="route" id="ditRCache2" d="M732 72 V116"/>
+											<path class="route" id="ditRHand" d="M540 144 H650"/>
+											<path class="route" id="ditROut" d="M830 144 H960 V190"/>
+											<path class="route" id="ditRBack" d="M830 144 H844 V51 H814"/>
+											<g id="ditDots"></g>
+
+											<!-- reference path -->
+											<rect class="box" id="ditBRef" x="16" y="30" width="150" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="91" y="48" text-anchor="middle">Reference image</text>
+											<text class="sub" x="91" y="63" text-anchor="middle">identity + scene</text>
+											<rect class="box" id="ditBVae" x="200" y="30" width="120" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="260" y="48" text-anchor="middle">VAE encoder</text>
+											<text class="sub" x="260" y="63" text-anchor="middle">once per stream</text>
+
+											<!-- conditions -->
+											<rect class="box" id="ditBAudio" x="16" y="86" width="150" height="38" rx="6"/>
+											<text x="91" y="102" text-anchor="middle">Audio stream</text>
+											<text class="sub" x="91" y="116" text-anchor="middle">speech</text>
+											<rect class="box" id="ditBMotion" x="16" y="130" width="150" height="38" rx="6"/>
+											<text x="91" y="146" text-anchor="middle">Motion stream</text>
+											<text class="sub" x="91" y="160" text-anchor="middle">body, hands, face pose</text>
+											<rect class="box" id="ditBObject" x="16" y="174" width="150" height="38" rx="6"/>
+											<text x="91" y="190" text-anchor="middle">Object tokens</text>
+											<text class="sub" x="91" y="204" text-anchor="middle">identity + 2D location</text>
+											<rect class="box" id="ditBCond" x="200" y="86" width="120" height="126" rx="6"/>
+											<text x="260" y="141" text-anchor="middle">Condition</text>
+											<text x="260" y="157" text-anchor="middle">encoders</text>
+											<text class="sub" x="260" y="174" text-anchor="middle">GPU 0</text>
+											<text class="wl" x="536" y="210" text-anchor="middle">audio · motion · object conditions</text>
+
+											<!-- attention memory -->
+											<rect class="box" id="ditBSink" x="360" y="30" width="180" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="450" y="48" text-anchor="middle">Reference sink</text>
+											<text class="sub" x="450" y="63" text-anchor="middle">read by every block</text>
+											<rect class="box" id="ditBCache" x="650" y="30" width="164" height="42" rx="6" style="--on: var(--t-loop)"/>
+											<text x="732" y="48" text-anchor="middle">Rolling KV cache</text>
+											<text class="sub" x="732" y="63" text-anchor="middle">recent output of block r−1</text>
+
+											<!-- two denoising steps -->
+											<rect class="box" id="ditBStep1" x="360" y="116" width="180" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="450" y="141" text-anchor="middle">Denoise step 1</text>
+											<text class="sub" x="450" y="157" text-anchor="middle">noise → block r · GPU 1</text>
+											<rect class="box" id="ditBStep2" x="650" y="116" width="180" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="740" y="141" text-anchor="middle">Denoise step 2</text>
+											<text class="sub" x="740" y="157" text-anchor="middle">refine block r · GPU 2</text>
+											<text class="wl t-loop" x="595" y="136" text-anchor="middle">layer-wise handoff</text>
+											<text class="wl t-loop" x="868" y="84">clean block r,</text>
+											<text class="wl t-loop" x="868" y="98">cached for block r+1</text>
+
+											<!-- decoder and output -->
+											<rect class="box" id="ditBDec" x="900" y="116" width="120" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="960" y="141" text-anchor="middle">VAE decoder</text>
+											<text class="sub" x="960" y="157" text-anchor="middle">streaming · GPU 3</text>
+											<g id="ditFrames">
+												<rect class="cell" x="878" y="192" width="10" height="16" rx="2"/><rect class="cell" x="892" y="192" width="10" height="16" rx="2"/><rect class="cell" x="906" y="192" width="10" height="16" rx="2"/><rect class="cell" x="920" y="192" width="10" height="16" rx="2"/>
+												<rect class="cell" x="934" y="192" width="10" height="16" rx="2"/><rect class="cell" x="948" y="192" width="10" height="16" rx="2"/><rect class="cell" x="962" y="192" width="10" height="16" rx="2"/><rect class="cell" x="976" y="192" width="10" height="16" rx="2"/>
+												<rect class="cell" x="990" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1004" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1018" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1032" y="192" width="10" height="16" rx="2"/>
+											</g>
+											<text class="sub" x="960" y="224" text-anchor="middle">1080p video, streamed</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="ditFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										Inference in the streaming DiT. The reference image is encoded once and stays in attention as a sink. Each block of 12 frames takes two denoising steps, which read the sink, a rolling cache of recent output and the block's audio, motion and object conditions;
+										the clean block is decoded to video and cached for the next block. Training is Self-Forcing-style: initialized from a bidirectional model, the generator rolls out from its own history, with latent, perceptual and A/V-sync losses.
+									</p>
+									<button id="ditFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
 						</div>
 					</div>
+
+					<!-- More detail, opened from the button under the abstract -->
+					<dialog id="ditInference" class="rd-modal narrow" aria-labelledby="ditInferenceTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Inference details</p>
+								<h3 id="ditInferenceTitle">How the stream reaches 27.4 frames per second</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>The generator works on blocks of 12 frames. Encoding, both denoising steps and decoding run concurrently on four GPUs, one stage per GPU, each on a different block. On four NVIDIA B300, a finished block leaves the pipeline every 438&nbsp;ms, which is 27.4 frames per second at 1920×1088.</p>
+							<h4 class="rd-notes-title">Median time per block of 12 frames, by stage</h4>
+							<div class="rd-bars" style="--name: 132px; --f: 0.9522">
+								<div class="rd-ref"><span>one block every 438 ms</span></div>
+								<div class="rd-bar-row"><span class="name">GPU 0 · VAE encode</span><span class="track"><span class="bar ink" style="width: 10.87%"></span></span><span class="val">50 ms</span></div>
+								<div class="rd-bar-row"><span class="name">GPU 1 · DiT step 1</span><span class="track"><span class="bar" style="width: 82.83%"></span></span><span class="val">381 ms</span></div>
+								<div class="rd-bar-row"><span class="name">GPU 2 · DiT step 2</span><span class="track"><span class="bar" style="width: 92.17%"></span></span><span class="val">424 ms</span></div>
+								<div class="rd-bar-row"><span class="name">GPU 3 · VAE decode</span><span class="track"><span class="bar" style="width: 65.22%"></span></span><span class="val">300 ms</span></div>
+							</div>
+							<h4 class="rd-notes-title">What keeps the stages short</h4>
+							<ul class="rd-notes">
+								<li><b>Layer-wise cache handoff.</b> Handing the KV cache between the denoising steps layer by layer, instead of block by block, nearly doubles throughput.</li>
+								<li><b>Cheaper stages.</b> FlashAttention-4, FP8 linear layers, foreground-only attention, a fast VAE encoder and decoder, and graph compilation cut the per-stage cost further.</li>
+							</ul>
+						</div>
+					</dialog>
+
 				</article>
 
 				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
@@ -462,7 +687,7 @@
 				</article>
 
 				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
-				<article id="tts" class="scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
+				<article id="tts" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
 					<div class="p-5 sm:p-6">
 
 						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -494,13 +719,13 @@
 							<!-- 1/3 · Teaser: reference recording in, generated speech out -->
 							<section aria-label="Audio samples" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
 								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-									<h4 class="tts-label text-valka-black dark:text-valka-white"><i class="fas fa-headphones mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Listen</h4>
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-headphones mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Listen</h4>
 									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">One model, one sentence. Only the reference recording changes.</p>
 								</div>
 
-								<div class="tts-track" style="--c: var(--t-voice)">
+								<div class="tts-track" style="--c: var(--t-ref)">
 									<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-										<p class="tts-label" style="color: var(--t-voice-ink)">Reference recording</p>
+										<p class="rd-label" style="color: var(--t-ref-ink)">Reference recording</p>
 										<p id="ttsRefMeta" class="text-[11px] text-valka-grey3 dark:text-valka-grey2"></p>
 									</div>
 									<div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
@@ -527,7 +752,7 @@
 
 								<div class="tts-track" style="--c: var(--t-loop)">
 									<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-										<p class="tts-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
+										<p class="rd-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
 										<div class="flex items-center gap-1.5">
 											<span class="mr-0.5 text-[11px] text-valka-grey3 dark:text-valka-grey2">Target text</span>
 											<button type="button" class="tts-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
@@ -545,7 +770,7 @@
 
 							<!-- 1/3 · Abstract -->
 							<section class="flex min-w-0 flex-col lg:col-span-5">
-								<h4 class="tts-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
 								<p class="mt-2 text-sm leading-relaxed">
 									<span class="font-semibold text-valka-black dark:text-valka-white">valkaTTS</span> is a voice-cloning text-to-speech model in which emotion is controlled by example:
 									given a sentence and a few seconds of reference speech, it continues in that speaker's voice and delivery.
@@ -554,9 +779,9 @@
 									Frames are decoded as they arrive, so audio starts before the sentence is finished.
 									Training has four stages: pretraining, clean-speech fine-tuning, guidance and model-size distillation, and preference optimization.
 								</p>
-								<div class="tts-more">
-									<button type="button" class="tts-more-btn" data-modal="ttsTraining">Training Details</button>
-									<button type="button" class="tts-more-btn" data-modal="ttsEvaluation">Evaluation</button>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="ttsTraining">Training Details</button>
+									<button type="button" class="rd-more-btn" data-modal="ttsEvaluation">Evaluation</button>
 								</div>
 							</section>
 
@@ -564,10 +789,10 @@
 							<figure class="min-w-0 lg:col-span-12">
 								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
 									<div class="min-w-[840px] px-4 py-3">
-										<svg id="ttsFig" class="tts-fig block h-auto w-full" viewBox="0 0 1080 248" role="img" aria-labelledby="ttsFigCap">
+										<svg id="ttsFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 248" role="img" aria-labelledby="ttsFigCap">
 											<defs>
-												<marker id="ttsArText" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-text" d="M0 1 L10 5 L0 9 z"/></marker>
-												<marker id="ttsArVoice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-voice" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArText" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArVoice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
 												<marker id="ttsArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
 											</defs>
 
@@ -576,22 +801,22 @@
 											<text class="wl t-loop" x="890" y="44" text-anchor="end">frame loop · 25 Hz<tspan id="ttsFrame"></tspan></text>
 
 											<!-- legend -->
-											<line class="wire w-text" x1="16" y1="101" x2="40" y2="101"/><text class="sub" x="48" y="104.5">Text: encoded once per request</text>
-											<line class="wire w-voice" x1="16" y1="121" x2="40" y2="121"/><text class="sub" x="48" y="124.5">Voice reference: encoded once per request</text>
+											<line class="wire w-ink" x1="16" y1="101" x2="40" y2="101"/><text class="sub" x="48" y="104.5">Text: encoded once per request</text>
+											<line class="wire w-ref" x1="16" y1="121" x2="40" y2="121"/><text class="sub" x="48" y="124.5">Voice reference: encoded once per request</text>
 											<line class="wire w-loop" x1="16" y1="141" x2="40" y2="141"/><text class="sub" x="48" y="144.5">Frames: written 25× per second of speech</text>
 
 											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
-											<path class="wire w-text" d="M126 24 H165" marker-end="url(#ttsArText)"/>
-											<path class="wire w-text" d="M286 24 H325" marker-end="url(#ttsArText)"/>
-											<path class="wire w-text" d="M401 42 V91" marker-end="url(#ttsArText)"/>
+											<path class="wire w-ink" d="M126 24 H165" marker-end="url(#ttsArText)"/>
+											<path class="wire w-ink" d="M286 24 H325" marker-end="url(#ttsArText)"/>
+											<path class="wire w-ink" d="M401 42 V91" marker-end="url(#ttsArText)"/>
 											<path class="wire w-loop" d="M550 124 H669" marker-end="url(#ttsArLoop)"/>
 											<path class="wire w-loop" d="M880 124 H949" marker-end="url(#ttsArLoop)"/>
 											<path class="wire w-loop" d="M775 92 V72 H500 V91" marker-end="url(#ttsArLoop)"/>
 											<path class="wire w-loop" d="M1010 156 V180" marker-end="url(#ttsArLoop)"/>
-											<path class="wire w-voice" d="M186 221 H225" marker-end="url(#ttsArVoice)"/>
-											<path class="wire w-voice" d="M356 221 H775 V157" marker-end="url(#ttsArVoice)"/>
-											<path class="wire w-voice" d="M430 221 V157" marker-end="url(#ttsArVoice)"/>
-											<circle class="m-voice" cx="430" cy="221" r="3"/>
+											<path class="wire w-ref" d="M186 221 H225" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-ref" d="M356 221 H775 V157" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-ref" d="M430 221 V157" marker-end="url(#ttsArVoice)"/>
+											<circle class="m-ref" cx="430" cy="221" r="3"/>
 
 											<!-- routes the animated dots follow -->
 											<path class="route" id="ttsRText" d="M126 24 H401 V92"/>
@@ -633,13 +858,13 @@
 											<text class="sub" x="1010" y="240" text-anchor="middle">24 kHz audio, streamed</text>
 
 											<!-- voice path -->
-											<rect class="box" id="ttsBRef" x="16" y="200" width="170" height="42" rx="6" style="--on: var(--t-voice)"/>
+											<rect class="box" id="ttsBRef" x="16" y="200" width="170" height="42" rx="6" style="--on: var(--t-ref)"/>
 											<text x="101" y="218" text-anchor="middle">Voice reference</text>
 											<text class="sub" x="101" y="233" text-anchor="middle">a few seconds of speech</text>
-											<rect class="box" id="ttsBCenc" x="226" y="200" width="130" height="42" rx="6" style="--on: var(--t-voice)"/>
+											<rect class="box" id="ttsBCenc" x="226" y="200" width="130" height="42" rx="6" style="--on: var(--t-ref)"/>
 											<text x="291" y="225.5" text-anchor="middle">Codec encoder</text>
-											<text class="wl t-voice" x="438" y="191">in-context prompt</text>
-											<text class="wl t-voice" x="783" y="191">voice conditioning</text>
+											<text class="wl t-ref" x="438" y="191">in-context prompt</text>
+											<text class="wl t-ref" x="783" y="191">voice conditioning</text>
 										</svg>
 									</div>
 								</div>
@@ -657,15 +882,15 @@
 					</div>
 
 					<!-- More detail, opened from the buttons under the abstract -->
-					<dialog id="ttsTraining" class="tts-modal narrow" aria-labelledby="ttsTrainingTitle">
-						<div class="tts-modal-head">
+					<dialog id="ttsTraining" class="rd-modal narrow" aria-labelledby="ttsTrainingTitle">
+						<div class="rd-modal-head">
 							<div>
-								<p class="tts-label">Training details</p>
+								<p class="rd-label">Training details</p>
 								<h3 id="ttsTrainingTitle">How we train</h3>
 							</div>
-							<button type="button" class="tts-modal-close" aria-label="Close">&times;</button>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
 						</div>
-						<div class="tts-modal-body" tabindex="-1" autofocus>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
 							<p>All four stages run on our own training code. When a paper offers something the model needs, we implement it, measure it on our own test sets, and keep it only if the numbers and a blind listening test agree. Each stage starts from the weights of the one before.</p>
 							<ol class="tts-stages">
 								<li><h4>Pretraining</h4><p>The model starts from random weights and learns from a large multi-speaker speech corpus.</p><p><b>Purpose:</b> the basics. Reading text aloud, holding a voice, and ending where the sentence ends.</p></li>
@@ -675,19 +900,19 @@
 							</ol>
 						</div>
 					</dialog>
-					<dialog id="ttsEvaluation" class="tts-modal" aria-labelledby="ttsEvaluationTitle">
-						<div class="tts-modal-head">
+					<dialog id="ttsEvaluation" class="rd-modal" aria-labelledby="ttsEvaluationTitle">
+						<div class="rd-modal-head">
 							<div>
-								<p class="tts-label">Evaluation</p>
+								<p class="rd-label">Evaluation</p>
 								<h3 id="ttsEvaluationTitle">How we measure on public benchmarks against open-source competitors</h3>
 							</div>
-							<button type="button" class="tts-modal-close" aria-label="Close">&times;</button>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
 						</div>
-						<div class="tts-modal-body" tabindex="-1" autofocus>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
 							<p>Published numbers are rarely comparable, so we generate and score everything on our own hardware. We ran valkaTTS and seven openly released voice-cloning models on Seed-TTS-eval test-en: 1,088 sentences, each cloned from a short clip of a speaker none of the models was built for. Every model ran once per sentence at the settings its release recommends.</p>
 							<div class="tts-charts" id="ttsCharts"></div>
-							<h4 class="tts-notes-title">How this was measured</h4>
-							<ul class="tts-notes">
+							<h4 class="rd-notes-title">How this was measured</h4>
+							<ul class="rd-notes">
 								<li><b>Word error rate</b> is the Seed-TTS-eval measure: Whisper-large-v3 transcribes the output and the transcript is compared with the text. Curly apostrophes in the reference text are mapped to straight ones before scoring; this lowers every model's figure by 0.2 to 0.3 points.</li>
 								<li><b>Speaker similarity</b> is the Seed-TTS-eval SIM: the cosine between WavLM-large speaker embeddings of the output and of the reference clip.</li>
 								<li><b>Time to first audio</b> is the median time from the start of synthesis to the first chunk of audio in each model's streaming mode, one request at a time on an idle NVIDIA H100. Two of the eight models have no streaming mode. First chunks differ in length between models.</li>
@@ -1003,22 +1228,23 @@
 			});
 		})();
 
-		// ---------- Text-to-Speech: "Training Details" and "Evaluation" dialogs ----------
+		// ---------- Research directions: the buttons under an abstract open modal dialogs ----------
+		document.querySelectorAll('.rd [data-modal]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var d = document.getElementById(btn.dataset.modal);
+				if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+			});
+		});
+		document.querySelectorAll('.rd-modal').forEach(function (d) {
+			function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
+			d.querySelector('.rd-modal-close').addEventListener('click', close);
+			d.addEventListener('click', function (e) { if (e.target === d) close(); }); // a click on the backdrop
+		});
+
+		// ---------- Text-to-Speech: charts in the "Evaluation" dialog ----------
 		(function () {
 			var root = document.getElementById('tts');
 			if (!root) return;
-
-			root.querySelectorAll('[data-modal]').forEach(function (btn) {
-				btn.addEventListener('click', function () {
-					var d = document.getElementById(btn.dataset.modal);
-					if (d.showModal) d.showModal(); else d.setAttribute('open', '');
-				});
-			});
-			root.querySelectorAll('.tts-modal').forEach(function (d) {
-				function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
-				d.querySelector('.tts-modal-close').addEventListener('click', close);
-				d.addEventListener('click', function (e) { if (e.target === d) close(); }); // a click on the backdrop
-			});
 
 			// Seed-TTS-eval test-en, every system generated and scored on the same hardware.
 			// [short name, full name, word error rate %, speaker similarity, time to first audio ms (null = no streaming mode)]
@@ -1039,10 +1265,10 @@
 					.sort(function (a, b) { return o.low ? a[o.col] - b[o.col] : b[o.col] - a[o.col]; });
 				var hi = Math.max.apply(null, rows.map(function (m) { return m[o.col]; }).concat(o.ref || 0)) * 1.05;
 				var fmt = function (v) { return v.toFixed(o.digits) + o.unit; };
-				var h = '<h4>' + o.title + '</h4><p class="tts-chart-sub">' + o.sub + '</p><div class="tts-bars">';
-				if (o.ref) h += '<div class="tts-ref" style="--f: ' + (o.ref / hi).toFixed(4) + '"><span>real recordings ' + fmt(o.ref) + '</span></div>';
+				var h = '<h4>' + o.title + '</h4><p class="tts-chart-sub">' + o.sub + '</p><div class="rd-bars">';
+				if (o.ref) h += '<div class="rd-ref" style="--f: ' + (o.ref / hi).toFixed(4) + '"><span>real recordings ' + fmt(o.ref) + '</span></div>';
 				rows.forEach(function (m) {
-					h += '<div class="tts-bar-row' + (m[0] === 'valkaTTS' ? ' me' : '') + '" title="' + m[1] + ': ' + fmt(m[o.col]) + ' (' + (o.low ? 'lower' : 'higher') + ' is better)">' +
+					h += '<div class="rd-bar-row' + (m[0] === 'valkaTTS' ? ' me' : '') + '" title="' + m[1] + ': ' + fmt(m[o.col]) + ' (' + (o.low ? 'lower' : 'higher') + ' is better)">' +
 						'<span class="name">' + m[0] + '</span>' +
 						'<span class="track"><span class="bar" style="width: ' + (m[o.col] / hi * 100).toFixed(2) + '%"></span></span>' +
 						'<span class="val">' + fmt(m[o.col]) + '</span></div>';
@@ -1201,92 +1427,57 @@
 			render();
 		})();
 
-		// ---------- Text-to-Speech: method figure animation ----------
-		// Text and voice are read once, then the frame loop repeats: decoder step, predictor fills the frame,
-		// frame is fed back and decoded to audio.
-		(function () {
-			var fig = document.getElementById('ttsFig');
-			if (!fig) return;
-
+		// ---------- Method figures: shared step animation ----------
+		// Runs o.steps in a loop while the figure is on screen. Each step lights the boxes listed in `on` and sends one dot
+		// along every hidden route in `routes` ([route id, colour key]). A figure adds its own parts through the hooks
+		// enter(step), progress(step, p), done(step), restart() and still().
+		function rdAnimateFigure(o) {
 			var NS = 'http://www.w3.org/2000/svg';
-			var $ = function (id) { return document.getElementById(id); };
-			var dots = $('ttsDots'), wave = $('ttsFigWave'), frameLabel = $('ttsFrame'), toggleBtn = $('ttsFigToggle');
-			var cells = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
-			var COLOR = { text: 'var(--t-ink)', voice: 'var(--t-voice)', loop: 'var(--t-loop)' };
-			var BARS = [5, 11, 7, 13, 9, 4, 10, 14, 6, 12, 8, 5, 11, 13, 7, 12];
-			var FRAMES = 4, BARS_PER_FRAME = BARS.length / FRAMES;
-
-			var steps = [
-				{ dur: 2200, routes: [['ttsRText', 'text']], on: ['ttsBText', 'ttsBPhon', 'ttsBEnc'] },
-				{ dur: 2400, routes: [['ttsRV1', 'voice'], ['ttsRV2', 'voice']], on: ['ttsBRef', 'ttsBCenc'] }
-			];
-			for (var f = 1; f <= FRAMES; f++) {
-				steps.push({ frame: f, dur: 900, routes: [['ttsRStep', 'loop']], on: ['ttsBDec'] });
-				steps.push({ frame: f, dur: 1200, fill: true, on: ['ttsBPred'] });
-				steps.push({ frame: f, dur: 1300, routes: [['ttsRBack', 'loop'], ['ttsROut', 'loop']], on: ['ttsBCodec', 'ttsBDec'], emit: true });
-			}
-
+			var fig = o.fig, dots = o.dots, steps = o.steps, toggleBtn = o.toggle;
 			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			var i = 0, t0 = null, raf = 0, emitted = 0, playing = !reduce, visible = false;
+			var i = 0, t0 = null, raf = 0, playing = !reduce, visible = false;
 
-			var waveBars = BARS.map(function (h, k) {
-				var r = document.createElementNS(NS, 'rect');
-				r.setAttribute('class', 'wavebar');
-				r.setAttribute('x', 954 + k * 7.2); r.setAttribute('y', 204 - h);
-				r.setAttribute('width', 4); r.setAttribute('height', h * 2); r.setAttribute('rx', 2);
-				wave.appendChild(r);
-				return r;
-			});
-			function drawWave(n) { waveBars.forEach(function (r, k) { r.classList.toggle('on', k < n); }); }
-			function setCells(n) { cells.forEach(function (c, k) { c.classList.toggle('on', k < n); }); }
+			function clearBoxes() { Array.prototype.forEach.call(fig.querySelectorAll('.box.on'), function (b) { b.classList.remove('on'); }); }
 			function clearDots() { while (dots.firstChild) dots.removeChild(dots.firstChild); }
 			function enter(s) {
-				Array.prototype.forEach.call(fig.querySelectorAll('.box.on'), function (b) { b.classList.remove('on'); });
-				s.on.forEach(function (id) { $(id).classList.add('on'); });
-				if (!s.frame || (!s.fill && !s.emit)) setCells(0);
-				frameLabel.textContent = s.frame ? ' · t = ' + s.frame : '';
+				clearBoxes();
+				s.on.forEach(function (id) { document.getElementById(id).classList.add('on'); });
 				clearDots();
 				(s.routes || []).forEach(function (r) {
 					var d = document.createElementNS(NS, 'circle');
-					d.setAttribute('r', 6); d.setAttribute('class', 'dot'); d.setAttribute('fill', COLOR[r[1]]);
-					d.route = $(r[0]);
+					d.setAttribute('r', 6); d.setAttribute('class', 'dot'); d.setAttribute('fill', o.colors[r[1]]);
+					d.route = document.getElementById(r[0]);
 					dots.appendChild(d);
 				});
-			}
-			function draw(s, p) {
-				var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-				Array.prototype.forEach.call(dots.childNodes, function (d) {
-					var pt = d.route.getPointAtLength(e * d.route.getTotalLength());
-					d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y);
-				});
-				if (s.fill) setCells(1 + Math.floor(p * (cells.length - 1) + 0.001));
+				o.enter(s);
 			}
 			function tick(ts) {
 				raf = 0;
 				if (t0 === null) { t0 = ts; enter(steps[i]); }
 				var s = steps[i], p = Math.min(1, (ts - t0) / s.dur);
-				draw(s, p);
+				var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+				Array.prototype.forEach.call(dots.childNodes, function (d) {
+					var pt = d.route.getPointAtLength(e * d.route.getTotalLength());
+					d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y);
+				});
+				o.progress(s, p);
 				if (p >= 1) {
-					if (s.emit) { emitted++; drawWave(emitted * BARS_PER_FRAME); }
+					o.done(s);
 					i = (i + 1) % steps.length; t0 = null;
-					if (i === 0) { emitted = 0; drawWave(0); }
+					if (i === 0) o.restart();
 				}
 				schedule();
 			}
 			function schedule() { if (playing && visible && !raf) { raf = requestAnimationFrame(tick); } }
 			function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; t0 = null; }
-			function showStill() {
-				// complete, motionless figure: a finished frame and the audio produced so far
-				Array.prototype.forEach.call(fig.querySelectorAll('.box.on'), function (b) { b.classList.remove('on'); });
-				clearDots(); setCells(cells.length); drawWave(BARS.length); frameLabel.textContent = '';
-			}
+			function showStill() { clearBoxes(); clearDots(); o.still(); } // the complete, motionless figure
 			function setButton() {
 				toggleBtn.firstElementChild.className = playing ? 'fas fa-pause' : 'fas fa-play';
 				toggleBtn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' figure animation');
 			}
 			toggleBtn.addEventListener('click', function () {
 				playing = !playing; setButton();
-				if (playing) { i = 0; emitted = 0; drawWave(0); schedule(); } else { stop(); showStill(); }
+				if (playing) { i = 0; o.restart(); schedule(); } else { stop(); showStill(); }
 			});
 
 			// only animate while the figure is on screen
@@ -1299,6 +1490,217 @@
 
 			setButton();
 			if (playing) schedule(); else showStill();
+		}
+
+		// ---------- Text-to-Speech: method figure animation ----------
+		// Text and voice are read once, then the frame loop repeats: decoder step, predictor fills the frame,
+		// frame is fed back and decoded to audio.
+		(function () {
+			var fig = document.getElementById('ttsFig');
+			if (!fig) return;
+
+			var NS = 'http://www.w3.org/2000/svg';
+			var $ = function (id) { return document.getElementById(id); };
+			var wave = $('ttsFigWave'), frameLabel = $('ttsFrame');
+			var cells = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var BARS = [5, 11, 7, 13, 9, 4, 10, 14, 6, 12, 8, 5, 11, 13, 7, 12];
+			var FRAMES = 4, BARS_PER_FRAME = BARS.length / FRAMES;
+			var emitted = 0;
+
+			var steps = [
+				{ dur: 2200, routes: [['ttsRText', 'text']], on: ['ttsBText', 'ttsBPhon', 'ttsBEnc'] },
+				{ dur: 2400, routes: [['ttsRV1', 'voice'], ['ttsRV2', 'voice']], on: ['ttsBRef', 'ttsBCenc'] }
+			];
+			for (var f = 1; f <= FRAMES; f++) {
+				steps.push({ frame: f, dur: 900, routes: [['ttsRStep', 'loop']], on: ['ttsBDec'] });
+				steps.push({ frame: f, dur: 1200, fill: true, on: ['ttsBPred'] });
+				steps.push({ frame: f, dur: 1300, routes: [['ttsRBack', 'loop'], ['ttsROut', 'loop']], on: ['ttsBCodec', 'ttsBDec'], emit: true });
+			}
+
+			var waveBars = BARS.map(function (h, k) {
+				var r = document.createElementNS(NS, 'rect');
+				r.setAttribute('class', 'wavebar');
+				r.setAttribute('x', 954 + k * 7.2); r.setAttribute('y', 204 - h);
+				r.setAttribute('width', 4); r.setAttribute('height', h * 2); r.setAttribute('rx', 2);
+				wave.appendChild(r);
+				return r;
+			});
+			function drawWave(n) { waveBars.forEach(function (r, k) { r.classList.toggle('on', k < n); }); }
+			function setCells(n) { cells.forEach(function (c, k) { c.classList.toggle('on', k < n); }); }
+
+			rdAnimateFigure({
+				fig: fig, dots: $('ttsDots'), toggle: $('ttsFigToggle'), steps: steps,
+				colors: { text: 'var(--t-ink)', voice: 'var(--t-ref)', loop: 'var(--t-loop)' },
+				enter: function (s) {
+					if (!s.frame || (!s.fill && !s.emit)) setCells(0);
+					frameLabel.textContent = s.frame ? ' · t = ' + s.frame : '';
+				},
+				progress: function (s, p) { if (s.fill) setCells(1 + Math.floor(p * (cells.length - 1) + 0.001)); },
+				done: function (s) { if (s.emit) { emitted++; drawWave(emitted * BARS_PER_FRAME); } },
+				restart: function () { emitted = 0; drawWave(0); },
+				// still: a finished frame and the audio produced so far
+				still: function () { setCells(cells.length); drawWave(BARS.length); frameLabel.textContent = ''; }
+			});
+		})();
+
+		// ---------- DiT rendering: video teaser and the four-GPU pipeline under it ----------
+		// The lanes replay the pipeline that produced the recording: each bar is one block of 12 frames on one GPU,
+		// drawn from the measured stage times and kept in step with the video.
+		(function () {
+			var root = document.getElementById('dit');
+			if (!root) return;
+
+			var video = document.getElementById('ditVideo'), stage = video.parentNode;
+			var canvas = document.getElementById('ditPipe'), ctx = canvas.getContext('2d');
+			var playBtn = document.getElementById('ditPlay'), soundBtn = document.getElementById('ditSound');
+			var blockLabel = document.getElementById('ditBlock');
+
+			// Median time per stage for one block of 12 frames, in ms, on four NVIDIA B300.
+			var STAGES = [
+				{ name: 'GPU 0 · VAE encode', ms: 50, color: '--t-ink' },
+				{ name: 'GPU 1 · DiT step 1', ms: 381, color: '--t-loop' },
+				{ name: 'GPU 2 · DiT step 2', ms: 424, color: '--t-loop' },
+				{ name: 'GPU 3 · VAE decode', ms: 300, color: '--t-loop' }
+			];
+			var PERIOD = 438;     // a finished block every 438 ms: 12 frames / 0.438 s = 27.4 fps
+			var BLOCK_S = 0.4;    // one block is 12 frames, 0.4 s of the 30 fps recording
+			var SPAN = 3200;      // ms of pipeline time shown across the lanes
+			var DEPTH = 0;        // ms from the start of encoding to the end of decoding
+			STAGES.forEach(function (st) { st.start = DEPTH; DEPTH += st.ms; });
+			var RATE = BLOCK_S * 1000 / PERIOD; // play the recording at the speed it was generated
+
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var css = getComputedStyle(root);
+			var raf = 0, visible = false, userPaused = reduce, shownBlock = -1;
+
+			function setRate() { video.playbackRate = RATE; }
+			video.defaultPlaybackRate = RATE; setRate();
+			video.addEventListener('loadedmetadata', setRate);
+
+			function draw() {
+				var dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+				if (!W || !H) return;
+				if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+					canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+				}
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				ctx.clearRect(0, 0, W, H);
+
+				var ink = css.getPropertyValue('--t-ink').trim(), muted = css.getPropertyValue('--t-muted').trim(), rule = css.getPropertyValue('--t-rule').trim();
+				var LBL = 124, LANE = 11, GAP = 3, plotW = W - LBL, nowX = LBL + plotW * 0.82;
+				var shown = video.currentTime / BLOCK_S;   // blocks shown so far (fractional)
+				var onScreen = Math.floor(shown);          // index of the block on screen
+				var T = DEPTH + shown * PERIOD;            // pipeline clock: block r enters at r * PERIOD and is on screen DEPTH later
+				function x(t) { return nowX + (t - T) / SPAN * plotW; }
+
+				ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+				STAGES.forEach(function (st, k) {
+					var y = k * (LANE + GAP), color = css.getPropertyValue(st.color).trim();
+					ctx.globalAlpha = 1;
+					ctx.font = '500 10.5px Inter, sans-serif'; ctx.fillStyle = muted; ctx.fillText(st.name, 0, y + LANE / 2 + 0.5);
+					ctx.fillStyle = rule; ctx.fillRect(LBL, y, plotW, LANE);
+					var r0 = Math.floor((T - SPAN - DEPTH) / PERIOD), r1 = Math.ceil((T + SPAN) / PERIOD);
+					for (var r = r0; r <= r1; r++) {
+						var a = r * PERIOD + st.start, b = a + st.ms;
+						var xa = Math.max(x(a), LBL), xb = Math.min(x(b), W + 1.5);
+						if (xb - xa < 2) continue;
+						// the block on screen is solid and outlined, the one being worked on bright, finished ones dimmer, queued ones faint
+						ctx.globalAlpha = r === onScreen ? 1 : (T >= a && T < b) ? 0.9 : b <= T ? 0.45 : 0.18;
+						ctx.fillStyle = color; ctx.fillRect(xa, y + 1, xb - xa - 1.5, LANE - 2);
+						if (r === onScreen) { ctx.strokeStyle = ink; ctx.lineWidth = 1.25; ctx.strokeRect(xa + 0.6, y + 1.6, xb - xa - 2.7, LANE - 3.2); }
+					}
+				});
+
+				// "now" line, time axis and legend
+				var yb = STAGES.length * (LANE + GAP);
+				ctx.globalAlpha = 1;
+				ctx.strokeStyle = ink; ctx.lineWidth = 1;
+				ctx.beginPath(); ctx.moveTo(Math.round(nowX) + 0.5, 0); ctx.lineTo(Math.round(nowX) + 0.5, yb - 1); ctx.stroke();
+				ctx.font = '10px Inter, sans-serif'; ctx.fillStyle = muted; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+				for (var t = 0; t <= SPAN; t += 1000) {
+					var xt = nowX - t / SPAN * plotW;
+					if (xt > LBL + 12) ctx.fillText(t ? '−' + t / 1000 + ' s' : 'now', xt, yb);
+				}
+				ctx.textAlign = 'left';
+				ctx.strokeRect(0.6, yb + 1.6, 13, 7.5); ctx.fillText('block on screen', 19, yb);
+
+				var block = onScreen + 1;
+				if (block !== shownBlock) { shownBlock = block; blockLabel.textContent = block; }
+			}
+			function frame() { raf = 0; draw(); if (visible && !video.paused) raf = requestAnimationFrame(frame); }
+			function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
+
+			function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+			function toggle() {
+				userPaused = !video.paused;
+				if (video.paused) play(); else video.pause();
+				setButtons();
+			}
+			function setButtons() {
+				playBtn.firstElementChild.className = video.paused ? 'fas fa-play' : 'fas fa-pause';
+				playBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+				soundBtn.firstElementChild.className = video.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+				soundBtn.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+			}
+			playBtn.addEventListener('click', toggle);
+			video.addEventListener('click', toggle);
+			soundBtn.addEventListener('click', function () { video.muted = !video.muted; setButtons(); });
+			['play', 'pause', 'seeked', 'loadeddata'].forEach(function (ev) {
+				video.addEventListener(ev, function () { setButtons(); redraw(); });
+			});
+
+			// the lanes are drawn on a canvas, so they have to be redrawn when the size, the theme or the font changes
+			if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(canvas); else window.addEventListener('resize', redraw);
+			new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+			if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+
+			// play only while the video is on screen, and never on its own when reduced motion is requested
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (entries) {
+					visible = entries[0].isIntersecting;
+					if (!visible) video.pause(); else if (!userPaused) play();
+					redraw();
+				}, { threshold: 0.25 }).observe(stage);
+			} else { visible = true; if (!userPaused) play(); }
+
+			setButtons();
+			redraw();
+		})();
+
+		// ---------- DiT rendering: method figure animation ----------
+		// The reference image is read once. Then every block repeats: its conditions are encoded, two denoising steps
+		// read the sink, the cache and the conditions, and the clean block is decoded and written to the cache.
+		(function () {
+			var fig = document.getElementById('ditFig');
+			if (!fig) return;
+
+			var $ = function (id) { return document.getElementById(id); };
+			var blockLabel = $('ditBlockR');
+			var frames = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var BLOCKS = 3, FRAMES_PER_BLOCK = frames.length / BLOCKS;
+			var emitted = 0;
+
+			var steps = [{ dur: 2200, routes: [['ditRRef', 'ref']], on: ['ditBRef', 'ditBVae', 'ditBSink'] }];
+			for (var b = 1; b <= BLOCKS; b++) {
+				// the cache is still empty while the first block is generated
+				var cache1 = b > 1 ? [['ditRCache1', 'loop']] : [], cache2 = b > 1 ? [['ditRCache2', 'loop']] : [], cacheBox = b > 1 ? ['ditBCache'] : [];
+				steps.push({ block: b, dur: 800, routes: [['ditRAudio', 'cond'], ['ditRMotion', 'cond'], ['ditRObject', 'cond']], on: ['ditBAudio', 'ditBMotion', 'ditBObject', 'ditBCond'] });
+				steps.push({ block: b, dur: 1200, routes: [['ditRCond1', 'cond'], ['ditRSink1', 'ref']].concat(cache1), on: ['ditBSink', 'ditBStep1'].concat(cacheBox) });
+				steps.push({ block: b, dur: 1200, routes: [['ditRHand', 'loop'], ['ditRCond2', 'cond'], ['ditRSink2', 'ref']].concat(cache2), on: ['ditBSink', 'ditBStep2'].concat(cacheBox) });
+				steps.push({ block: b, dur: 1300, routes: [['ditROut', 'loop'], ['ditRBack', 'loop']], on: ['ditBDec', 'ditBCache'], emit: true });
+			}
+			function setFrames(n) { frames.forEach(function (c, k) { c.classList.toggle('on', k < n); }); }
+
+			rdAnimateFigure({
+				fig: fig, dots: $('ditDots'), toggle: $('ditFigToggle'), steps: steps,
+				colors: { cond: 'var(--t-ink)', ref: 'var(--t-ref)', loop: 'var(--t-loop)' },
+				enter: function (s) { blockLabel.textContent = s.block ? ' · block r = ' + s.block : ''; },
+				progress: function () {},
+				done: function (s) { if (s.emit) { emitted++; setFrames(emitted * FRAMES_PER_BLOCK); } },
+				restart: function () { emitted = 0; setFrames(0); },
+				// still: every frame of the output strip filled
+				still: function () { setFrames(frames.length); blockLabel.textContent = ''; }
+			});
 		})();
 	</script>
 
