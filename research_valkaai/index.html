@@ -94,6 +94,96 @@
 		.nav-link.active { color: #345CFF; }
 		.dark .nav-link.active { color: #8EA3FF; }
 		.nav-link.active::after { opacity: 1; }
+
+		/* ---------- Research direction: Text-to-Speech (teaser · abstract · method figure) ---------- */
+		/* Three signal paths share one colour code across the audio players and the figure:
+		   text = ink, voice reference = orange, generated frames = blue. */
+		#tts {
+			--t-ink: #121212; --t-on-ink: #F7F6F2; --t-muted: #5E5D58; --t-line: #B8B6AF; --t-surface: #FFFFFF;
+			--t-voice: #DB7400; --t-voice-ink: #A85800; --t-loop: #345CFF; --t-on-c: #FFFFFF;
+			--t-loop-tint: rgba(52, 92, 255, 0.05); --t-text: rgba(18, 18, 18, 0.8); --t-rule: #DFDDD7;
+		}
+		.dark #tts {
+			--t-ink: #F7F6F2; --t-on-ink: #121212; --t-muted: #B8B6AF; --t-line: #5E5D58; --t-surface: #262625;
+			--t-voice: #FF9100; --t-voice-ink: #FFA733; --t-loop: #8EA3FF; --t-on-c: #121212;
+			--t-loop-tint: rgba(142, 163, 255, 0.07); --t-text: #DFDDD7; --t-rule: rgba(247, 246, 242, 0.1);
+		}
+		.tts-label { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+		.tts-track { border-left: 2px solid var(--c); padding-left: 14px; }
+		#tts .tts-chip { border: 1px solid var(--t-line); border-radius: 9999px; padding: 3px 11px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--t-ink); transition: background-color .15s, border-color .15s, color .15s; }
+		#tts .tts-chip:hover { border-color: var(--t-ink); }
+		#tts .tts-chip[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-on-ink); }
+		.tts-player { display: flex; align-items: center; gap: 12px; }
+		#tts .tts-play { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; background: var(--c); color: var(--t-on-c); font-size: 13px; transition: filter .15s, transform .15s; }
+		#tts .tts-play:hover { filter: brightness(1.1); transform: scale(1.05); }
+		.tts-wave { flex: 1 1 0; min-width: 0; height: 40px; cursor: pointer; border-radius: 6px; }
+		.tts-wave svg { display: block; width: 100%; height: 100%; }
+		.tts-wave rect { fill: var(--c); fill-opacity: 0.3; transition: fill-opacity .12s; }
+		.tts-wave rect.on { fill-opacity: 1; }
+		.tts-time { flex-shrink: 0; width: 72px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--t-muted); }
+		#tts .tts-chip:focus-visible, #tts .tts-play:focus-visible, #tts .tts-wave:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
+
+		.tts-fig text { fill: var(--t-ink); font-size: 13px; font-weight: 500; }
+		.tts-fig .sub { fill: var(--t-muted); font-size: 10.5px; font-weight: 400; }
+		.tts-fig .wl { font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+		.tts-fig .t-voice { fill: var(--t-voice-ink); }
+		.tts-fig .t-loop { fill: var(--t-loop); }
+		.tts-fig .box { fill: var(--t-surface); stroke: var(--t-line); stroke-width: 1.25; transition: stroke .25s, stroke-width .25s; }
+		.tts-fig .box.on { stroke: var(--on, var(--t-ink)); stroke-width: 2.25; }
+		.tts-fig .wire { fill: none; stroke-width: 1.75; }
+		.tts-fig .w-text { stroke: var(--t-ink); }
+		.tts-fig .w-voice { stroke: var(--t-voice); }
+		.tts-fig .w-loop { stroke: var(--t-loop); }
+		.tts-fig .m-text { fill: var(--t-ink); }
+		.tts-fig .m-voice { fill: var(--t-voice); }
+		.tts-fig .m-loop { fill: var(--t-loop); }
+		.tts-fig .route { fill: none; stroke: none; }
+		.tts-fig .dot { stroke: var(--t-surface); stroke-width: 2; }
+		.tts-fig .cell { fill: var(--t-surface); stroke: var(--t-loop); stroke-width: 1.25; transition: fill .15s; }
+		.tts-fig .cell.on { fill: var(--t-loop); }
+		.tts-fig .wavebar { fill: var(--t-loop); fill-opacity: 0.18; transition: fill-opacity .2s; }
+			.tts-fig .wavebar.on { fill-opacity: 1; }
+		.tts-fig .loop-region { fill: var(--t-loop-tint); stroke: var(--t-loop); stroke-opacity: 0.5; stroke-width: 1; stroke-dasharray: 4 4; }
+
+		/* TTS: "Training Details" / "Evaluation" buttons and their modal dialogs */
+		#tts .tts-more { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+		#tts .tts-more-btn { border: 1px solid var(--t-line); border-radius: 9999px; padding: 7px 16px; background: transparent; color: var(--t-ink); font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: border-color .15s, color .15s; }
+		#tts .tts-more-btn:hover { border-color: var(--t-loop); color: var(--t-loop); }
+		#tts .tts-more-btn:focus-visible, #tts .tts-modal-close:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
+		#tts .tts-modal { width: min(64rem, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--t-surface); color: var(--t-text); box-shadow: 0 0 0 1px var(--t-rule), 0 24px 64px rgba(0, 0, 0, 0.35); overflow: hidden; font-size: 14px; line-height: 1.6; }
+		#tts .tts-modal.narrow { width: min(46rem, calc(100vw - 32px)); }
+		#tts .tts-modal[open] { display: flex; flex-direction: column; }
+		#tts .tts-modal::backdrop { background: rgba(18, 18, 18, 0.6); }
+		#tts .tts-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--t-rule); }
+		#tts .tts-modal-head .tts-label { margin: 0; color: var(--t-loop); }
+		#tts .tts-modal-head h3 { margin: 4px 0 0; font: 600 20px/1.3 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); text-wrap: balance; }
+		#tts .tts-modal-close { flex-shrink: 0; width: 32px; height: 32px; border: 1px solid var(--t-rule); border-radius: 9999px; background: transparent; color: var(--t-muted); font-size: 18px; line-height: 1; cursor: pointer; }
+		#tts .tts-modal-close:hover { border-color: var(--t-ink); color: var(--t-ink); }
+		#tts .tts-modal-body { overflow-y: auto; padding: 20px 24px 24px; outline: none; }
+		#tts .tts-modal-body p { margin: 0; }
+		#tts .tts-modal-body > p { max-width: 76ch; }
+		#tts .tts-modal h4 { margin: 0; font: 600 15px/1.35 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); }
+		#tts .tts-modal b { font-weight: 600; color: var(--t-ink); }
+		#tts .tts-stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; counter-reset: stage; }
+		#tts .tts-stages li { counter-increment: stage; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--t-loop); padding-top: 12px; }
+		#tts .tts-stages li::before { content: 'Stage ' counter(stage); font: 600 11px/1.5 'Space Grotesk', 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
+		#tts .tts-charts { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 28px; }
+		#tts .tts-chart { min-width: 0; }
+		#tts .tts-chart h4 { min-height: 2.7em; }
+		#tts .tts-chart-sub { margin-top: 2px; min-height: 2.9em; font-size: 12px; line-height: 1.45; color: var(--t-muted); }
+		#tts .tts-bars { position: relative; margin-top: 8px; padding-top: 18px; display: grid; gap: 2px; }
+		#tts .tts-bar-row { display: grid; grid-template-columns: 84px 1fr 54px; align-items: center; column-gap: 8px; height: 22px; border-radius: 4px; font-size: 12px; color: var(--t-muted); }
+		#tts .tts-bar-row:hover { background: var(--t-loop-tint); }
+		#tts .tts-bar-row .name { text-align: right; white-space: nowrap; }
+		#tts .tts-bar-row .bar { display: block; height: 14px; min-width: 3px; border-radius: 0 4px 4px 0; background: var(--t-line); }
+		#tts .tts-bar-row .val { font-variant-numeric: tabular-nums; color: var(--t-ink); }
+		#tts .tts-bar-row.me { font-weight: 600; color: var(--t-ink); }
+		#tts .tts-bar-row.me .bar { background: var(--t-loop); }
+		#tts .tts-ref { position: absolute; top: 0; bottom: 0; left: calc(92px + (100% - 154px) * var(--f)); border-left: 1px dashed var(--t-ink); pointer-events: none; }
+		#tts .tts-ref span { position: absolute; top: 0; right: 5px; white-space: nowrap; font-size: 11px; line-height: 14px; color: var(--t-ink); }
+		#tts .tts-notes-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--t-rule); }
+		#tts .tts-notes { list-style: disc; margin: 10px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; max-width: 84ch; font-size: 13px; line-height: 1.55; }
+		@media (prefers-reduced-motion: reduce) { .tts-fig .box, .tts-fig .cell, .tts-fig .wavebar, .tts-wave rect, #tts .tts-play, #tts .tts-chip { transition: none; } }
 	</style>
 </head>
 
@@ -320,9 +410,9 @@
 				<span class="h-px flex-1 bg-gradient-to-r from-valka-blue/60 to-transparent dark:from-valka-blue-light/60"></span>
 			</div>
 
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+			<div class="grid gap-6 md:grid-cols-3">
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2 lg:col-span-4 lg:flex-row">
+				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3 lg:flex-row">
 					<div class="relative aspect-video overflow-hidden bg-valka-black lg:w-2/3 lg:shrink-0">
 						<video src="res/dit_rendering.mp4" autoplay muted loop playsinline class="h-full w-full object-cover"></video>
 					</div>
@@ -371,18 +461,243 @@
 					</div>
 				</article>
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
-					<div class="brand-mesh relative grid aspect-video place-items-center overflow-hidden">
-						<div class="grid-bg absolute inset-0 opacity-60"></div>
-						<i class="fas fa-wave-square text-4xl text-valka-black/60"></i>
-					</div>
-					<div class="flex flex-1 flex-col p-6">
-						<h3 class="font-display text-lg font-semibold text-valka-black dark:text-valka-white">Emotion-enabled Text-to-Speech</h3>
-						<p class="mt-2 text-sm leading-relaxed">Expressive speech synthesis with explicit control over emotion and prosody.</p>
-						<div class="mt-auto flex flex-wrap gap-2 pt-4">
-							<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
+				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
+				<article id="tts" class="scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0">
+								<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+									<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Emotion-enabled Text-to-Speech Synthesis</h3>
+									<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
+								</div>
+								<p class="mt-1 text-sm leading-relaxed">Clones a voice and its emotion from a few seconds of audio, and streams speech in real time.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.25rem)] sm:gap-x-6">
+								<div class="flex flex-col" title="Seed-TTS-eval test-en: 1,088 sentences, one sampling draw, Whisper-large-v3 transcripts. Real recordings score 1.92% under the same protocol. test-en was used as a validation set during fine-tuning, not for training.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">word error rate on Seed‑TTS‑eval</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">1.38<span class="text-base">%</span></dd>
+								</div>
+								<div class="flex flex-col" title="Median time from the start of synthesis to the first audio chunk, in streaming mode, one request at a time on an idle NVIDIA H100.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">median time to first audio, one H100</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">178<span class="text-base">&nbsp;ms</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">streamed output, 25 frames per second</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">24<span class="text-base">&nbsp;kHz</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: reference recording in, generated speech out -->
+							<section aria-label="Audio samples" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="tts-label text-valka-black dark:text-valka-white"><i class="fas fa-headphones mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Listen</h4>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">One model, one sentence. Only the reference recording changes.</p>
+								</div>
+
+								<div class="tts-track" style="--c: var(--t-voice)">
+									<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+										<p class="tts-label" style="color: var(--t-voice-ink)">Reference recording</p>
+										<p id="ttsRefMeta" class="text-[11px] text-valka-grey3 dark:text-valka-grey2"></p>
+									</div>
+									<div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Andrew</span>
+										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Andrew, reference emotion">
+											<button type="button" class="tts-chip" data-ref="andrew_composure" aria-pressed="false">Composure</button>
+											<button type="button" class="tts-chip" data-ref="andrew_contentment" aria-pressed="false">Contentment</button>
+											<button type="button" class="tts-chip" data-ref="andrew_anticipation" aria-pressed="false">Anticipation</button>
+											<button type="button" class="tts-chip" data-ref="andrew_elation" aria-pressed="true">Elation</button>
+											<button type="button" class="tts-chip" data-ref="andrew_dejection" aria-pressed="false">Dejection</button>
+										</div>
+										<span class="font-semibold text-valka-black dark:text-valka-white">Jillian</span>
+										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Jillian, reference emotion">
+											<button type="button" class="tts-chip" data-ref="jillian_composure" aria-pressed="false">Composure</button>
+										</div>
+									</div>
+									<div class="tts-player mt-3" id="ttsRef">
+										<button type="button" class="tts-play" aria-label="Play reference recording"><i class="fas fa-play"></i></button>
+										<div class="tts-wave" role="slider" tabindex="0" aria-label="Reference recording position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+										<span class="tts-time">0:00</span>
+									</div>
+									<p id="ttsRefText" class="mt-2 min-h-[3rem] text-xs italic leading-4 text-valka-grey3 dark:text-valka-grey2"></p>
+								</div>
+
+								<div class="tts-track" style="--c: var(--t-loop)">
+									<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+										<p class="tts-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
+										<div class="flex items-center gap-1.5">
+											<span class="mr-0.5 text-[11px] text-valka-grey3 dark:text-valka-grey2">Target text</span>
+											<button type="button" class="tts-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
+											<button type="button" class="tts-chip" data-text="s2" aria-pressed="false" aria-label="Target text B">B</button>
+										</div>
+									</div>
+									<div class="tts-player mt-3" id="ttsGen">
+										<button type="button" class="tts-play" aria-label="Play generated speech"><i class="fas fa-play"></i></button>
+										<div class="tts-wave" role="slider" tabindex="0" aria-label="Generated speech position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+										<span class="tts-time">0:00</span>
+									</div>
+									<p id="ttsGenText" class="mt-2 text-xs leading-4 text-valka-black dark:text-valka-white"></p>
+								</div>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="tts-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									<span class="font-semibold text-valka-black dark:text-valka-white">valkaTTS</span> is a voice-cloning text-to-speech model in which emotion is controlled by example:
+									given a sentence and a few seconds of reference speech, it continues in that speaker's voice and delivery.
+									Speech is modeled as 40&nbsp;ms frames of codec tokens, one semantic token for <em>what</em> is said and several acoustic tokens for <em>how</em> it sounds.
+									An autoregressive transformer writes the semantic token of each frame; a smaller predictor completes the frame level by level.
+									Frames are decoded as they arrive, so audio starts before the sentence is finished.
+									Training has four stages: pretraining, clean-speech fine-tuning, guidance and model-size distillation, and preference optimization.
+								</p>
+								<div class="tts-more">
+									<button type="button" class="tts-more-btn" data-modal="ttsTraining">Training Details</button>
+									<button type="button" class="tts-more-btn" data-modal="ttsEvaluation">Evaluation</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="ttsFig" class="tts-fig block h-auto w-full" viewBox="0 0 1080 248" role="img" aria-labelledby="ttsFigCap">
+											<defs>
+												<marker id="ttsArText" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-text" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArVoice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-voice" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every frame -->
+											<rect class="loop-region" x="326" y="52" width="564" height="118" rx="10"/>
+											<text class="wl t-loop" x="890" y="44" text-anchor="end">frame loop · 25 Hz<tspan id="ttsFrame"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-text" x1="16" y1="101" x2="40" y2="101"/><text class="sub" x="48" y="104.5">Text: encoded once per request</text>
+											<line class="wire w-voice" x1="16" y1="121" x2="40" y2="121"/><text class="sub" x="48" y="124.5">Voice reference: encoded once per request</text>
+											<line class="wire w-loop" x1="16" y1="141" x2="40" y2="141"/><text class="sub" x="48" y="144.5">Frames: written 25× per second of speech</text>
+
+											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-text" d="M126 24 H165" marker-end="url(#ttsArText)"/>
+											<path class="wire w-text" d="M286 24 H325" marker-end="url(#ttsArText)"/>
+											<path class="wire w-text" d="M401 42 V91" marker-end="url(#ttsArText)"/>
+											<path class="wire w-loop" d="M550 124 H669" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M880 124 H949" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M775 92 V72 H500 V91" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M1010 156 V180" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-voice" d="M186 221 H225" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-voice" d="M356 221 H775 V157" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-voice" d="M430 221 V157" marker-end="url(#ttsArVoice)"/>
+											<circle class="m-voice" cx="430" cy="221" r="3"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="ttsRText" d="M126 24 H401 V92"/>
+											<path class="route" id="ttsRV1" d="M186 221 H430 V156"/>
+											<path class="route" id="ttsRV2" d="M186 221 H775 V156"/>
+											<path class="route" id="ttsRStep" d="M550 124 H670"/>
+											<path class="route" id="ttsRBack" d="M775 92 V72 H500 V92"/>
+											<path class="route" id="ttsROut" d="M880 124 H1010 V182"/>
+											<g id="ttsDots"></g>
+
+											<!-- text path -->
+											<rect class="box" id="ttsBText" x="16" y="6" width="110" height="36" rx="6"/><text x="71" y="28.5" text-anchor="middle">Text</text>
+											<rect class="box" id="ttsBPhon" x="166" y="6" width="120" height="36" rx="6"/><text x="226" y="28.5" text-anchor="middle">Phonemes</text>
+											<rect class="box" id="ttsBEnc" x="326" y="6" width="150" height="36" rx="6"/><text x="401" y="28.5" text-anchor="middle">Text encoder</text>
+											<text class="wl" x="409" y="70">text states</text>
+
+											<!-- frame loop -->
+											<rect class="box" id="ttsBDec" x="340" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="445" y="121" text-anchor="middle">Autoregressive decoder</text>
+											<text class="sub" x="445" y="138" text-anchor="middle">one step per 40 ms frame</text>
+											<rect class="box" id="ttsBPred" x="670" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="775" y="112" text-anchor="middle">Acoustic token predictor</text>
+											<text class="sub" x="775" y="127" text-anchor="middle">fills the frame, level by level</text>
+											<g id="ttsCells">
+												<rect class="cell" x="724" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="747" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="764" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="781" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="798" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="815" y="135" width="12" height="12" rx="2"/>
+											</g>
+											<rect class="box" id="ttsBCodec" x="950" y="92" width="120" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="1010" y="121" text-anchor="middle">Codec decoder</text>
+											<text class="sub" x="1010" y="138" text-anchor="middle">streaming</text>
+											<text class="wl t-loop" x="609" y="115" text-anchor="middle">semantic token</text>
+											<text class="wl t-loop" x="921" y="115" text-anchor="middle">frame</text>
+											<text class="wl t-loop" x="637" y="66" text-anchor="middle">finished frame, fed back</text>
+											<g id="ttsFigWave"></g>
+											<text class="sub" x="1010" y="240" text-anchor="middle">24 kHz audio, streamed</text>
+
+											<!-- voice path -->
+											<rect class="box" id="ttsBRef" x="16" y="200" width="170" height="42" rx="6" style="--on: var(--t-voice)"/>
+											<text x="101" y="218" text-anchor="middle">Voice reference</text>
+											<text class="sub" x="101" y="233" text-anchor="middle">a few seconds of speech</text>
+											<rect class="box" id="ttsBCenc" x="226" y="200" width="130" height="42" rx="6" style="--on: var(--t-voice)"/>
+											<text x="291" y="225.5" text-anchor="middle">Codec encoder</text>
+											<text class="wl t-voice" x="438" y="191">in-context prompt</text>
+											<text class="wl t-voice" x="783" y="191">voice conditioning</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="ttsFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										Inference in valkaTTS. Text and voice reference are encoded once per request. The frame loop then runs 25 times per second of speech:
+										the decoder emits a semantic token, the predictor adds the acoustic tokens, and the finished frame is fed back as the next input and decoded to audio right away.
+									</p>
+									<button id="ttsFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
 						</div>
 					</div>
+
+					<!-- More detail, opened from the buttons under the abstract -->
+					<dialog id="ttsTraining" class="tts-modal narrow" aria-labelledby="ttsTrainingTitle">
+						<div class="tts-modal-head">
+							<div>
+								<p class="tts-label">Training details</p>
+								<h3 id="ttsTrainingTitle">How we train</h3>
+							</div>
+							<button type="button" class="tts-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="tts-modal-body" tabindex="-1" autofocus>
+							<p>All four stages run on our own training code. When a paper offers something the model needs, we implement it, measure it on our own test sets, and keep it only if the numbers and a blind listening test agree. Each stage starts from the weights of the one before.</p>
+							<ol class="tts-stages">
+								<li><h4>Pretraining</h4><p>The model starts from random weights and learns from a large multi-speaker speech corpus.</p><p><b>Purpose:</b> the basics. Reading text aloud, holding a voice, and ending where the sentence ends.</p></li>
+								<li><h4>Fine-tuning on clean speech</h4><p>A short pass over a curated set of clean recordings.</p><p><b>Purpose:</b> move the model's default output from the average of a large, uneven corpus toward studio quality.</p></li>
+								<li><h4>Guidance and model-size distillation</h4><p>Guidance makes the output follow the text and the voice more closely, but it doubles the computation at every step, and a larger model is slower to serve. Distillation trains a student model to reproduce the guided behavior of its teacher in a single pass, and the student can be smaller than the teacher.</p><p><b>Purpose:</b> keep the quality of a large, guided model at a cost that real-time streaming allows.</p></li>
+								<li><h4>Preference optimization</h4><p>The model generates many takes, automatic checks sort them into wanted and unwanted, and the model learns to prefer the wanted kind.</p><p><b>Purpose:</b> remove the rare failures that training on averages does not reach, and follow the delivery of the reference more faithfully.</p></li>
+							</ol>
+						</div>
+					</dialog>
+					<dialog id="ttsEvaluation" class="tts-modal" aria-labelledby="ttsEvaluationTitle">
+						<div class="tts-modal-head">
+							<div>
+								<p class="tts-label">Evaluation</p>
+								<h3 id="ttsEvaluationTitle">How we measure on public benchmarks against open-source competitors</h3>
+							</div>
+							<button type="button" class="tts-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="tts-modal-body" tabindex="-1" autofocus>
+							<p>Published numbers are rarely comparable, so we generate and score everything on our own hardware. We ran valkaTTS and seven openly released voice-cloning models on Seed-TTS-eval test-en: 1,088 sentences, each cloned from a short clip of a speaker none of the models was built for. Every model ran once per sentence at the settings its release recommends.</p>
+							<div class="tts-charts" id="ttsCharts"></div>
+							<h4 class="tts-notes-title">How this was measured</h4>
+							<ul class="tts-notes">
+								<li><b>Word error rate</b> is the Seed-TTS-eval measure: Whisper-large-v3 transcribes the output and the transcript is compared with the text. Curly apostrophes in the reference text are mapped to straight ones before scoring; this lowers every model's figure by 0.2 to 0.3 points.</li>
+								<li><b>Speaker similarity</b> is the Seed-TTS-eval SIM: the cosine between WavLM-large speaker embeddings of the output and of the reference clip.</li>
+								<li><b>Time to first audio</b> is the median time from the start of synthesis to the first chunk of audio in each model's streaming mode, one request at a time on an idle NVIDIA H100. Two of the eight models have no streaming mode. First chunks differ in length between models.</li>
+								<li>One sampling draw per model. On 1,088 short sentences, differences in word error rate below about 0.3 points are not evidence of a difference.</li>
+								<li>Our model used test-en as a validation set during fine-tuning. It was not trained on it.</li>
+								<li>Models: Qwen3-TTS-1.7B-Base, CosyVoice3-0.5B-2512, IndexTTS-2, AuK, AuK-Flash, VoxCPM2, ZONOS3-Mini.</li>
+							</ul>
+						</div>
+					</dialog>
+
 				</article>
 
 			</div>
@@ -686,6 +1001,304 @@
 				var el = document.getElementById(id);
 				if (el) observer.observe(el);
 			});
+		})();
+
+		// ---------- Text-to-Speech: "Training Details" and "Evaluation" dialogs ----------
+		(function () {
+			var root = document.getElementById('tts');
+			if (!root) return;
+
+			root.querySelectorAll('[data-modal]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var d = document.getElementById(btn.dataset.modal);
+					if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+				});
+			});
+			root.querySelectorAll('.tts-modal').forEach(function (d) {
+				function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
+				d.querySelector('.tts-modal-close').addEventListener('click', close);
+				d.addEventListener('click', function (e) { if (e.target === d) close(); }); // a click on the backdrop
+			});
+
+			// Seed-TTS-eval test-en, every system generated and scored on the same hardware.
+			// [short name, full name, word error rate %, speaker similarity, time to first audio ms (null = no streaming mode)]
+			var MODELS = [
+				['valkaTTS', 'valkaTTS', 1.378237, 0.674468, 178.1],
+				['Qwen3-TTS', 'Qwen3-TTS-1.7B-Base', 1.467055, 0.716118, 80.1],
+				['CosyVoice3', 'CosyVoice3-0.5B-2512', 1.70598, 0.696034, 1591.7],
+				['IndexTTS-2', 'IndexTTS-2', 2.134722, 0.707017, 2155.3],
+				['AuK', 'AuK', 1.45196, 0.785686, null],
+				['AuK-Flash', 'AuK-Flash', 1.424995, 0.770211, null],
+				['VoxCPM2', 'VoxCPM2', 1.613948, 0.749291, 57.9],
+				['ZONOS3-Mini', 'ZONOS3-Mini', 2.356318, 0.522247, 10.7]
+			];
+			var REAL = { wer: 1.917236, sim: 0.733782 }; // the benchmark's real recordings under the same protocol
+
+			function chart(o) {
+				var rows = MODELS.filter(function (m) { return m[o.col] != null; })
+					.sort(function (a, b) { return o.low ? a[o.col] - b[o.col] : b[o.col] - a[o.col]; });
+				var hi = Math.max.apply(null, rows.map(function (m) { return m[o.col]; }).concat(o.ref || 0)) * 1.05;
+				var fmt = function (v) { return v.toFixed(o.digits) + o.unit; };
+				var h = '<h4>' + o.title + '</h4><p class="tts-chart-sub">' + o.sub + '</p><div class="tts-bars">';
+				if (o.ref) h += '<div class="tts-ref" style="--f: ' + (o.ref / hi).toFixed(4) + '"><span>real recordings ' + fmt(o.ref) + '</span></div>';
+				rows.forEach(function (m) {
+					h += '<div class="tts-bar-row' + (m[0] === 'valkaTTS' ? ' me' : '') + '" title="' + m[1] + ': ' + fmt(m[o.col]) + ' (' + (o.low ? 'lower' : 'higher') + ' is better)">' +
+						'<span class="name">' + m[0] + '</span>' +
+						'<span class="track"><span class="bar" style="width: ' + (m[o.col] / hi * 100).toFixed(2) + '%"></span></span>' +
+						'<span class="val">' + fmt(m[o.col]) + '</span></div>';
+				});
+				var el = document.createElement('div');
+				el.className = 'tts-chart';
+				el.innerHTML = h + '</div>';
+				return el;
+			}
+			var charts = document.getElementById('ttsCharts');
+			[
+				{ col: 2, title: 'Word error rate: level with the best three.', sub: 'Word error rate, %. Lower is better. The top four are within the benchmark’s noise of each other.', digits: 2, unit: ' %', low: true, ref: REAL.wer },
+				{ col: 4, title: 'Time to first audio: fourth of the six that stream.', sub: 'Time to first audio, ms. Lower is faster.', digits: 0, unit: ' ms', low: true },
+				{ col: 3, title: 'Speaker similarity: seventh of eight.', sub: 'Speaker similarity to the reference clip, 0 to 1. Higher is better.', digits: 3, unit: '', low: false, ref: REAL.sim }
+			].forEach(function (o) { charts.appendChild(chart(o)); });
+		})();
+
+		// ---------- Text-to-Speech: audio teaser ----------
+		// Clips live in res/tts/. "d" is the duration in seconds and "p" the waveform (one digit 0-9 per bar),
+		// both precomputed so the waveforms draw without downloading any audio.
+		(function () {
+			var root = document.getElementById('tts');
+			if (!root) return;
+
+			var BASE = 'res/tts/';
+			var CLIPS = {
+				prompt_andrew_anticipation: { d: 8.8, p: '035364345434454400003115522246332335333432322374333353333664535441562325731100433339526662111000' },
+				prompt_andrew_composure: { d: 16.15, p: '465477377664551006826661185635640364475264465552662115986200669985787553155593874748565264525300' },
+				prompt_andrew_contentment: { d: 15.1, p: '634663342413444333336648341116475343200487637524532320006646975464743754931183447455531132354200' },
+				prompt_andrew_dejection: { d: 9.55, p: '586962567546413426711023684228635345336211464341368641644522024942145555562000000783444342330000' },
+				prompt_andrew_elation: { d: 7.55, p: '395111343331333236863212443222235544311154342366531221365320018933165324332346421026634653310000' },
+				prompt_jillian_composure: { d: 10.42, p: '242233313423200000233100454243222023233320122000003444331000003423110000054769911110023333322000' },
+				s1_andrew_anticipation: { d: 5.12, p: '000444265311375444332237764421000000000000000000013449832421216501324367352145441366313431111000' },
+				s1_andrew_composure: { d: 5.48, p: '000000000000002567396412236556542245554320000000006555774555422246114334454332134421442233211100' },
+				s1_andrew_contentment: { d: 5.16, p: '000000000000001110289396311485453332454332100000000001555984455111541242436534114331332121111000' },
+				s1_andrew_dejection: { d: 5.2, p: '000000000000356438821227644544422566555421643344996354662220631231445743521446314751243111100000' },
+				s1_andrew_elation: { d: 5.32, p: '000000000023332593111274232221125333321000485225642323321125112133254122114233013531132200000000' },
+				s1_jillian_composure: { d: 5.56, p: '100000000000077968951127888777561155543221000000000059988665641115314245544520144313302320000000' },
+				s2_andrew_anticipation: { d: 2.96, p: '100000000001111000453566645654542244355430136535432222598412243355453376202522444431144333210000' },
+				s2_andrew_composure: { d: 3.76, p: '000000000000000000000000000058677655444200000037577651258556553222698315656755750344443114432100' },
+				s2_andrew_contentment: { d: 3.56, p: '000000000000000000000000025568745544200000000001355531249768742239830133233223411221122112221100' },
+				s2_andrew_dejection: { d: 3.08, p: '000000023435665476654102554654441126743444442111224986211244434433325520243344443124444431000000' },
+				s2_andrew_elation: { d: 3.56, p: '100000000000000232155313533323323221126322223321111169610122233241541121244420233222100000000000' },
+				s2_jillian_composure: { d: 3.44, p: '000000000000000278488676798555431000666555565111344455442111354211144442234303544321013222210000' }
+			};
+			var REFS = {
+				andrew_composure: { who: 'Andrew, sports commentator', text: 'Well, this is control, pure and simple. Keep it to centre-half, centre-half to full-back, 20, 30 passes, not even a hint of jeopardy. The tempo is entirely in their hands and they’re content to wait for a gap to open up in its own good time.' },
+				andrew_contentment: { who: 'Andrew, sports commentator', text: 'This is about as good as it gets in many ways. The team are well in front. They’re playing with a smile. The crowd are in fantastic voice. There isn’t a worry here left to trouble a single soul. I’d happily bottle a night like this and keep it forever.' },
+				andrew_anticipation: { who: 'Andrew, sports commentator', text: 'Three men charging in here. This cross is begging to be hit and the keeper is stranded. He’s away from his line, almost out of the penalty spot. This is a great chance.' },
+				andrew_elation: { who: 'Andrew, sports commentator', text: 'Absolutely magnificent. The Emirates Stadium rises as one. Harry Kane wheels away. What a goal.' },
+				andrew_dejection: { who: 'Andrew, sports commentator', text: 'Well, the home supporters have just sunk back into their seats and I’m not surprised. That was not what we needed. Utterly deflating.' },
+				jillian_composure: { who: 'Jillian, live casino dealer', text: 'Revealing the face down card, a ten. So the dealer has sixteen and must draw. And that’s a nine. Twenty-five. The dealer busts. Well done, everyone.' }
+			};
+			var TEXTS = {
+				s1: 'The results came in this morning, and nobody expected the numbers to look like this.',
+				s2: 'Give me a minute, I want to tell you exactly what happened out there.'
+			};
+			var state = { ref: 'andrew_elation', text: 's1' };
+			var raf = 0;
+
+			function fmt(t) { t = Math.max(0, t); return Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2); }
+
+			function makePlayer(id, what) {
+				var el = document.getElementById(id);
+				var P = {
+					what: what, clip: null, dur: 0, bars: [], lit: -1, pending: null,
+					btn: el.querySelector('.tts-play'), icon: el.querySelector('.tts-play i'),
+					wave: el.querySelector('.tts-wave'), time: el.querySelector('.tts-time'), audio: new Audio()
+				};
+				P.audio.preload = 'none';
+				P.btn.addEventListener('click', function () { toggle(P); });
+				P.wave.addEventListener('click', function (e) {
+					var r = P.wave.getBoundingClientRect();
+					seek(P, (e.clientX - r.left) / r.width * duration(P), true);
+				});
+				P.wave.addEventListener('keydown', function (e) {
+					if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(P); }
+					else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); seek(P, current(P) + (e.key === 'ArrowRight' ? 1 : -1), false); }
+				});
+				P.audio.addEventListener('loadedmetadata', function () {
+					if (P.pending != null) { P.audio.currentTime = P.pending; P.pending = null; }
+				});
+				P.audio.addEventListener('play', function () {
+					players.forEach(function (o) { if (o !== P) o.audio.pause(); });
+					setIcon(P, true);
+					if (!raf) raf = requestAnimationFrame(tick);
+				});
+				P.audio.addEventListener('pause', function () { setIcon(P, false); paint(P); });
+				P.audio.addEventListener('ended', function () { P.audio.currentTime = 0; setIcon(P, false); paint(P); });
+				return P;
+			}
+			function duration(P) { var d = P.audio.duration; return isFinite(d) && d > 0 ? d : P.dur; }
+			function current(P) { return P.pending != null ? P.pending : P.audio.currentTime; }
+			function setIcon(P, playing) {
+				P.icon.className = playing ? 'fas fa-pause' : 'fas fa-play';
+				P.btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + P.what);
+			}
+			function toggle(P) {
+				if (P.audio.paused) { var p = P.audio.play(); if (p && p.catch) p.catch(function () {}); }
+				else P.audio.pause();
+			}
+			function seek(P, t, andPlay) {
+				t = Math.max(0, Math.min(duration(P) - 0.05, t));
+				if (P.audio.readyState >= 1) P.audio.currentTime = t; else P.pending = t;
+				paint(P);
+				if (andPlay && P.audio.paused) toggle(P);
+			}
+			function paint(P) {
+				var dur = duration(P), cur = current(P);
+				var lit = dur ? Math.round(Math.min(1, cur / dur) * P.bars.length) : 0;
+				if (lit !== P.lit) {
+					for (var i = 0; i < P.bars.length; i++) P.bars[i].classList.toggle('on', i < lit);
+					P.lit = lit;
+				}
+				P.time.textContent = fmt(cur) + ' / ' + fmt(Math.round(dur));
+				P.wave.setAttribute('aria-valuenow', dur ? Math.round(cur / dur * 100) : 0);
+			}
+			function tick() {
+				var any = false;
+				players.forEach(function (P) { if (!P.audio.paused) { any = true; paint(P); } });
+				raf = any ? requestAnimationFrame(tick) : 0;
+			}
+			function load(P, clip) {
+				if (P.clip === clip) return;
+				var wasPlaying = !P.audio.paused;
+				P.audio.pause();
+				P.clip = clip; P.dur = CLIPS[clip].d; P.pending = null;
+				P.audio.src = BASE + clip + '.mp3';
+				var digits = CLIPS[clip].p, H = 40, s = '';
+				for (var i = 0; i < digits.length; i++) {
+					var h = 3 + digits.charAt(i) / 9 * 35;
+					s += '<rect x="' + (i * 5 + 1) + '" y="' + ((H - h) / 2).toFixed(1) + '" width="3" height="' + h.toFixed(1) + '" rx="1.5"/>';
+				}
+				P.wave.innerHTML = '<svg viewBox="0 0 ' + digits.length * 5 + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + s + '</svg>';
+				P.bars = P.wave.querySelectorAll('rect'); P.lit = -1;
+				paint(P);
+				if (wasPlaying) toggle(P); // keep listening while switching, so emotions are easy to compare
+			}
+
+			var refPlayer = makePlayer('ttsRef', 'reference recording');
+			var genPlayer = makePlayer('ttsGen', 'generated speech');
+			var players = [refPlayer, genPlayer];
+
+			function render() {
+				var R = REFS[state.ref];
+				root.querySelectorAll('[data-ref]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ref === state.ref); });
+				root.querySelectorAll('[data-text]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.text === state.text); });
+				document.getElementById('ttsRefMeta').textContent = R.who + ' · ' + Math.round(CLIPS['prompt_' + state.ref].d) + ' s';
+				document.getElementById('ttsRefText').textContent = '“' + R.text + '”';
+				document.getElementById('ttsGenText').textContent = '“' + TEXTS[state.text] + '”';
+				load(refPlayer, 'prompt_' + state.ref);
+				load(genPlayer, state.text + '_' + state.ref);
+			}
+			root.querySelectorAll('[data-ref]').forEach(function (b) { b.addEventListener('click', function () { state.ref = b.dataset.ref; render(); }); });
+			root.querySelectorAll('[data-text]').forEach(function (b) { b.addEventListener('click', function () { state.text = b.dataset.text; render(); }); });
+			render();
+		})();
+
+		// ---------- Text-to-Speech: method figure animation ----------
+		// Text and voice are read once, then the frame loop repeats: decoder step, predictor fills the frame,
+		// frame is fed back and decoded to audio.
+		(function () {
+			var fig = document.getElementById('ttsFig');
+			if (!fig) return;
+
+			var NS = 'http://www.w3.org/2000/svg';
+			var $ = function (id) { return document.getElementById(id); };
+			var dots = $('ttsDots'), wave = $('ttsFigWave'), frameLabel = $('ttsFrame'), toggleBtn = $('ttsFigToggle');
+			var cells = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var COLOR = { text: 'var(--t-ink)', voice: 'var(--t-voice)', loop: 'var(--t-loop)' };
+			var BARS = [5, 11, 7, 13, 9, 4, 10, 14, 6, 12, 8, 5, 11, 13, 7, 12];
+			var FRAMES = 4, BARS_PER_FRAME = BARS.length / FRAMES;
+
+			var steps = [
+				{ dur: 2200, routes: [['ttsRText', 'text']], on: ['ttsBText', 'ttsBPhon', 'ttsBEnc'] },
+				{ dur: 2400, routes: [['ttsRV1', 'voice'], ['ttsRV2', 'voice']], on: ['ttsBRef', 'ttsBCenc'] }
+			];
+			for (var f = 1; f <= FRAMES; f++) {
+				steps.push({ frame: f, dur: 900, routes: [['ttsRStep', 'loop']], on: ['ttsBDec'] });
+				steps.push({ frame: f, dur: 1200, fill: true, on: ['ttsBPred'] });
+				steps.push({ frame: f, dur: 1300, routes: [['ttsRBack', 'loop'], ['ttsROut', 'loop']], on: ['ttsBCodec', 'ttsBDec'], emit: true });
+			}
+
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var i = 0, t0 = null, raf = 0, emitted = 0, playing = !reduce, visible = false;
+
+			var waveBars = BARS.map(function (h, k) {
+				var r = document.createElementNS(NS, 'rect');
+				r.setAttribute('class', 'wavebar');
+				r.setAttribute('x', 954 + k * 7.2); r.setAttribute('y', 204 - h);
+				r.setAttribute('width', 4); r.setAttribute('height', h * 2); r.setAttribute('rx', 2);
+				wave.appendChild(r);
+				return r;
+			});
+			function drawWave(n) { waveBars.forEach(function (r, k) { r.classList.toggle('on', k < n); }); }
+			function setCells(n) { cells.forEach(function (c, k) { c.classList.toggle('on', k < n); }); }
+			function clearDots() { while (dots.firstChild) dots.removeChild(dots.firstChild); }
+			function enter(s) {
+				Array.prototype.forEach.call(fig.querySelectorAll('.box.on'), function (b) { b.classList.remove('on'); });
+				s.on.forEach(function (id) { $(id).classList.add('on'); });
+				if (!s.frame || (!s.fill && !s.emit)) setCells(0);
+				frameLabel.textContent = s.frame ? ' · t = ' + s.frame : '';
+				clearDots();
+				(s.routes || []).forEach(function (r) {
+					var d = document.createElementNS(NS, 'circle');
+					d.setAttribute('r', 6); d.setAttribute('class', 'dot'); d.setAttribute('fill', COLOR[r[1]]);
+					d.route = $(r[0]);
+					dots.appendChild(d);
+				});
+			}
+			function draw(s, p) {
+				var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+				Array.prototype.forEach.call(dots.childNodes, function (d) {
+					var pt = d.route.getPointAtLength(e * d.route.getTotalLength());
+					d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y);
+				});
+				if (s.fill) setCells(1 + Math.floor(p * (cells.length - 1) + 0.001));
+			}
+			function tick(ts) {
+				raf = 0;
+				if (t0 === null) { t0 = ts; enter(steps[i]); }
+				var s = steps[i], p = Math.min(1, (ts - t0) / s.dur);
+				draw(s, p);
+				if (p >= 1) {
+					if (s.emit) { emitted++; drawWave(emitted * BARS_PER_FRAME); }
+					i = (i + 1) % steps.length; t0 = null;
+					if (i === 0) { emitted = 0; drawWave(0); }
+				}
+				schedule();
+			}
+			function schedule() { if (playing && visible && !raf) { raf = requestAnimationFrame(tick); } }
+			function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; t0 = null; }
+			function showStill() {
+				// complete, motionless figure: a finished frame and the audio produced so far
+				Array.prototype.forEach.call(fig.querySelectorAll('.box.on'), function (b) { b.classList.remove('on'); });
+				clearDots(); setCells(cells.length); drawWave(BARS.length); frameLabel.textContent = '';
+			}
+			function setButton() {
+				toggleBtn.firstElementChild.className = playing ? 'fas fa-pause' : 'fas fa-play';
+				toggleBtn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' figure animation');
+			}
+			toggleBtn.addEventListener('click', function () {
+				playing = !playing; setButton();
+				if (playing) { i = 0; emitted = 0; drawWave(0); schedule(); } else { stop(); showStill(); }
+			});
+
+			// only animate while the figure is on screen
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (entries) {
+					visible = entries[0].isIntersecting;
+					if (visible) schedule(); else stop();
+				}, { threshold: 0.15 }).observe(fig);
+			} else { visible = true; }
+
+			setButton();
+			if (playing) schedule(); else showStill();
 		})();
 	</script>
 
