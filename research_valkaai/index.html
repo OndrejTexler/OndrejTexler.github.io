@@ -148,6 +148,7 @@
 		.rd .rd-modal-body { overflow-y: auto; padding: 20px 24px 24px; outline: none; }
 		.rd .rd-modal-body p { margin: 0; }
 		.rd .rd-modal-body > p { max-width: 76ch; }
+		.rd .rd-modal-body > h4 + p { margin-top: 10px; }
 		.rd .rd-modal h4 { margin: 0; font: 600 15px/1.35 'Space Grotesk', 'Inter', sans-serif; color: var(--t-ink); }
 		.rd .rd-modal b { font-weight: 600; color: var(--t-ink); }
 		.rd .rd-notes-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--t-rule); }
@@ -164,12 +165,25 @@
 		.rd .rd-ref { position: absolute; top: 0; bottom: 0; left: calc(var(--name, 84px) + 8px + (100% - var(--name, 84px) - 70px) * var(--f)); border-left: 1px dashed var(--t-ink); pointer-events: none; }
 		.rd .rd-ref span { position: absolute; top: 0; right: 5px; white-space: nowrap; font-size: 11px; line-height: 14px; color: var(--t-ink); }
 
+		/* Chips: a pressed chip is the chosen option, a current chip the part of a recording that is playing */
+		.rd .rd-chip { border: 1px solid var(--t-line); border-radius: 9999px; padding: 3px 11px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--t-ink); transition: background-color .15s, border-color .15s, color .15s; }
+		.rd .rd-chip:hover { border-color: var(--t-ink); }
+		.rd .rd-chip[aria-pressed="true"], .rd .rd-chip[aria-current="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-on-ink); }
+		.rd .rd-chip:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
+
+		/* Video teaser: the recording with a heads-up label and round controls over it; --ar is the recording's aspect ratio */
+		.rd .rd-stage { position: relative; overflow: hidden; border-radius: 10px; background: #000; aspect-ratio: var(--ar, 16 / 9); }
+		.rd .rd-stage video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+		.rd .rd-hud { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+		.rd .rd-hud > span { border-radius: 6px; background: rgba(18, 18, 18, 0.62); padding: 2px 8px; font-size: 11px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; color: #F7F6F2; }
+		.rd .rd-ctrl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+		.rd .rd-ctrl button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: rgba(18, 18, 18, 0.62); color: #F7F6F2; font-size: 12px; transition: background-color .15s; }
+		.rd .rd-ctrl button:hover { background: rgba(18, 18, 18, 0.9); }
+		.rd .rd-ctrl button:focus-visible { outline: 2px solid #F7F6F2; outline-offset: 2px; }
+
 		/* ---------- Research direction: Text-to-Speech ---------- */
 		/* text = ink, voice reference = orange, generated frames = blue */
 		.tts-track { border-left: 2px solid var(--c); padding-left: 14px; }
-		#tts .tts-chip { border: 1px solid var(--t-line); border-radius: 9999px; padding: 3px 11px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--t-ink); transition: background-color .15s, border-color .15s, color .15s; }
-		#tts .tts-chip:hover { border-color: var(--t-ink); }
-		#tts .tts-chip[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-on-ink); }
 		.tts-player { display: flex; align-items: center; gap: 12px; }
 		#tts .tts-play { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; background: var(--c); color: var(--t-on-c); font-size: 13px; transition: filter .15s, transform .15s; }
 		#tts .tts-play:hover { filter: brightness(1.1); transform: scale(1.05); }
@@ -178,7 +192,7 @@
 		.tts-wave rect { fill: var(--c); fill-opacity: 0.3; transition: fill-opacity .12s; }
 		.tts-wave rect.on { fill-opacity: 1; }
 		.tts-time { flex-shrink: 0; width: 72px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--t-muted); }
-		#tts .tts-chip:focus-visible, #tts .tts-play:focus-visible, #tts .tts-wave:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
+		#tts .tts-play:focus-visible, #tts .tts-wave:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
 		.rd-fig .wavebar { fill: var(--t-loop); fill-opacity: 0.18; transition: fill-opacity .2s; }
 		.rd-fig .wavebar.on { fill-opacity: 1; }
 		#tts .tts-stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; counter-reset: stage; }
@@ -191,19 +205,39 @@
 
 		/* ---------- Research direction: Video Rendering via DiT ---------- */
 		/* driving signals (audio, motion, objects) = ink, reference image = orange, generated video blocks = blue */
-		#dit .dit-stage { position: relative; overflow: hidden; border-radius: 10px; background: #000; aspect-ratio: 1920 / 1088; }
-		#dit .dit-stage video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-		#dit .dit-hud { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
-		#dit .dit-hud > span { border-radius: 6px; background: rgba(18, 18, 18, 0.62); padding: 2px 8px; font-size: 11px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums; color: #F7F6F2; }
-		#dit .dit-ctrl { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
-		#dit .dit-ctrl button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; background: rgba(18, 18, 18, 0.62); color: #F7F6F2; font-size: 12px; transition: background-color .15s; }
-		#dit .dit-ctrl button:hover { background: rgba(18, 18, 18, 0.9); }
-		#dit .dit-ctrl button:focus-visible { outline: 2px solid #F7F6F2; outline-offset: 2px; }
 		#dit .dit-pipe { display: block; width: 100%; height: 68px; }
 		#dit .rd-bar-row .bar { background: var(--t-loop); }
 		#dit .rd-bar-row .bar.ink { background: var(--t-ink); }
 
-		@media (prefers-reduced-motion: reduce) { .rd-fig .box, .rd-fig .cell, .rd-fig .wavebar, .tts-wave rect, #tts .tts-play, #tts .tts-chip, #dit .dit-ctrl button { transition: none; } }
+		/* ---------- Research direction: Human Motion Modeling via Flow Matching ---------- */
+		/* per-frame controls = ink, clean pose context = orange, generated motion = blue */
+		#mfm .mfm-line { position: relative; display: flex; gap: 2px; }
+		#mfm .mfm-seg { flex: var(--n) 1 0; min-width: 4px; padding: 5px 0; }
+		#mfm .mfm-seg::before { content: ''; display: block; height: 10px; border-radius: 3px; background: var(--t-ink); opacity: 0.2; transition: opacity .15s; }
+		#mfm .mfm-seg.ctx::before { background: var(--t-ref); opacity: 0.45; }
+		#mfm .mfm-seg:hover::before { opacity: 0.5; }
+		#mfm .mfm-seg[aria-current="true"]::before { opacity: 1; }
+		#mfm .mfm-seg:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 1px; border-radius: 4px; }
+		#mfm .mfm-head { position: absolute; left: 0; top: 1px; bottom: 1px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--t-loop); box-shadow: 0 0 0 1px var(--t-surface); pointer-events: none; }
+		#mfm .mfm-key { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--t-ink); }
+		#mfm .mfm-key.ctx { background: var(--t-ref); }
+		.rd-fig .pose { fill: none; stroke: var(--t-loop); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+		.rd-fig .ctx-cell { fill: var(--t-ref); stroke: var(--t-ref); stroke-width: 1.25; }
+		.rd-fig .noisy-cell { fill: var(--t-loop); fill-opacity: 0.12; stroke: var(--t-loop); stroke-width: 1.25; transition: fill-opacity .3s; }
+		#mfm .rd-bars { padding-top: 0; }
+		#mfm .rd-bar-row { grid-template-columns: 160px 142px 1fr 40px; }
+		#mfm .rd-bar-row .cond { white-space: nowrap; }
+		#mfm .rd-bar-row .name { text-align: left; color: var(--t-ink); }
+		#mfm .rd-bar-row .bar { border-radius: 3px; background: var(--t-ink); }
+		#mfm .rd-bar-row.ctx .bar { background: var(--t-ref); }
+		@media (max-width: 600px) { #mfm .rd-bar-row { grid-template-columns: 160px 1fr 40px; } #mfm .rd-bar-row .cond { display: none; } }
+
+		/* ---------- Research direction: Human Motion Modeling via GPT ---------- */
+		/* game commands = ink, in-context prompt = orange, generated motion tokens = blue */
+		#mgpt .mgpt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(247, 246, 242, 0.18); pointer-events: none; }
+		#mgpt .mgpt-bar > span { display: block; width: 0; height: 100%; background: #8EA3FF; }
+
+		@media (prefers-reduced-motion: reduce) { .rd-fig .box, .rd-fig .cell, .rd-fig .wavebar, .tts-wave rect, #tts .tts-play, .rd .rd-chip, .rd .rd-ctrl button, .rd-fig .noisy-cell, #mfm .mfm-seg::before { transition: none; } }
 	</style>
 </head>
 
@@ -430,10 +464,10 @@
 				<span class="h-px flex-1 bg-gradient-to-r from-valka-blue/60 to-transparent dark:from-valka-blue-light/60"></span>
 			</div>
 
-			<div class="grid gap-6 md:grid-cols-3">
+			<div class="grid gap-6 md:grid-cols-2">
 
 				<!-- ===== Human-centric Video Rendering via DiT: one screen = teaser (watch) · abstract · method figure ===== -->
-				<article id="dit" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
+				<article id="dit" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
 					<div class="p-5 sm:p-6">
 
 						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -468,10 +502,10 @@
 									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
 									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">A recorded stream, played back at the speed it was generated.</p>
 								</div>
-								<div class="dit-stage">
+								<div class="rd-stage" style="--ar: 1920 / 1088">
 									<video id="ditVideo" src="res/dit/streaming_teaser_1080p.mp4" poster="res/dit/streaming_teaser_1080p.jpg" muted loop playsinline preload="metadata" aria-label="Generated video of a dealer at a blackjack table"></video>
-									<div class="dit-hud"><span>block <span id="ditBlock">1</span></span><span>27.4 fps · 4× NVIDIA B300</span></div>
-									<div class="dit-ctrl">
+									<div class="rd-hud"><span>block <span id="ditBlock">1</span></span><span>27.4 fps · 4× NVIDIA B300</span></div>
+									<div class="rd-ctrl">
 										<button id="ditPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
 										<button id="ditSound" type="button" aria-label="Turn sound on"><i class="fas fa-volume-xmark"></i></button>
 									</div>
@@ -650,17 +684,415 @@
 
 				</article>
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
-					<div class="relative aspect-video overflow-hidden bg-valka-black">
-						<video src="res/motion_modeling.mp4" autoplay muted loop playsinline class="h-full w-full object-cover"></video>
-					</div>
-					<div class="flex flex-1 flex-col p-6">
-						<h3 class="font-display text-lg font-semibold text-valka-black dark:text-valka-white">Human Motion Modeling</h3>
-						<p class="mt-2 text-sm leading-relaxed">Generative modeling of full-body motion, with emphasis on hand–object interaction.</p>
-						<div class="mt-auto flex flex-wrap gap-2 pt-4">
-							<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
+				<!-- ===== Human Motion Modeling via Flow Matching: one screen = teaser (watch) · abstract · method figure ===== -->
+				<article id="mfm" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0 flex-1 basis-[26rem]">
+								<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+									<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Human Motion Modeling via Flow Matching</h3>
+									<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
+								</div>
+								<p class="mt-1 text-sm leading-relaxed [text-wrap:balance]">Controllable motion synthesis with a diffusion transformer trained by rectified flow matching, steered frame by frame through action and spatial conditions.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.25rem)] sm:gap-x-6">
+								<div class="flex flex-col" title="The example shown: 8 frames of pose context start the sequence and the model generates the 630 frames that follow, 21 seconds at 30 frames per second.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">generated from 8 frames of pose context</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">630<span class="text-base">&nbsp;frames</span></dd>
+								</div>
+								<div class="flex flex-col" title="Sampling setting of the example shown, not a speed measurement.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">Euler steps from noise to motion</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">50<span class="text-base">&nbsp;steps</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">body, hand and face landmarks in 2D</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">30<span class="text-base">&nbsp;fps</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: a generated pose sequence and the action timeline that drove it -->
+							<section aria-label="Motion sample" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">Generated pose, drawn over a static background image.</p>
+								</div>
+								<div class="rd-stage">
+									<video id="mfmVideo" src="res/mfm/motion_teaser.mp4" poster="res/mfm/motion_teaser.jpg" muted loop playsinline preload="metadata" aria-label="Generated pose sequence of a blackjack dealer: dealing, responding to a player, hitting, revealing a card and discarding"></video>
+									<div class="rd-hud"><span id="mfmAction">Initial pose context</span><span id="mfmCond">8 frames</span></div>
+									<div class="rd-ctrl">
+										<button id="mfmPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
+									</div>
+								</div>
+								<div>
+									<div id="mfmLine" class="mfm-line" role="group" aria-label="Action timeline of the example; choose a segment to jump to it"><span id="mfmHead" class="mfm-head"></span></div>
+									<div class="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[11px] text-valka-grey3 dark:text-valka-grey2">
+										<p><span class="mfm-key ctx"></span><span class="mr-4">Pose context, 8 frames</span><span class="mfm-key"></span>Action timeline, one segment per action</p>
+										<p id="mfmTime" class="tabular-nums">0.0 / 21.3 s</p>
+									</div>
+								</div>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									Interactive characters need motion that follows <span class="font-semibold text-valka-black dark:text-valka-white">what happens, where it happens and when actions change</span>.
+									We study controllable motion synthesis with a diffusion transformer trained by <span class="font-semibold text-valka-black dark:text-valka-white">rectified flow matching</span>, which models 2D body, hand and facial landmarks jointly.
+									The model learns a continuous velocity field that transports Gaussian noise into motion.
+									Each frame cross-attends to its own action embedding and, where applicable, to a player-seat or spatial-target condition, while temporal self-attention connects the poses across the sequence.
+									At inference, a prescribed action timeline guides generation, and a short history of clean poses carries the motion across successive windows.
+									The resulting trajectories separate motion control from visual appearance and can serve as structured pose conditioning for a downstream human-video renderer.
+								</p>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="mfmSampling">Sampling Details</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="mfmFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 246" role="img" aria-labelledby="mfmFigCap">
+											<defs>
+												<marker id="mfmArInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="mfmArRef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="mfmArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every integration step -->
+											<rect class="loop-region" x="186" y="4" width="672" height="220" rx="10"/>
+											<text class="wl t-loop" x="200" y="21">rectified-flow sampling<tspan id="mfmStep"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-ink" x1="872" y1="13" x2="896" y2="13"/><text class="sub" x="904" y="16.5">Controls: one set per frame</text>
+											<line class="wire w-ref" x1="872" y1="31" x2="896" y2="31"/><text class="sub" x="904" y="34.5">Context: clean recent poses</text>
+											<line class="wire w-loop" x1="872" y1="49" x2="896" y2="49"/><text class="sub" x="904" y="52.5">Motion: from noise to poses</text>
+
+											<!-- the transformer is a container: it is drawn first so the wires can reach the attention blocks inside it -->
+											<rect class="box" id="mfmBDit" x="376" y="76" width="314" height="122" rx="6" style="--on: var(--t-loop)"/>
+											<text x="390" y="95">Motion diffusion transformer</text>
+											<text class="sub" x="390" y="109">modulated by flow time t</text>
+
+											<!-- wires (drawn before the boxes so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-ink" d="M166 51 H611 V119" marker-end="url(#mfmArInk)"/>
+											<path class="wire w-loop" d="M166 123 H199" marker-end="url(#mfmArLoop)"/>
+											<path class="wire w-ref" d="M166 179 H199" marker-end="url(#mfmArRef)"/>
+											<path class="wire w-loop" d="M330 153 H387" marker-end="url(#mfmArLoop)"/>
+											<path class="wire w-loop" d="M690 153 H759" marker-end="url(#mfmArLoop)"/>
+											<path class="wire w-loop" d="M805 181 V214 H265 V199" marker-end="url(#mfmArLoop)"/>
+											<path class="wire w-loop" d="M850 153 H877" marker-end="url(#mfmArLoop)"/>
+											<path class="wire w-ref" d="M1046 153 H1064 V238 H91 V199" marker-end="url(#mfmArRef)"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="mfmRCtl" d="M166 51 H611 V120"/>
+											<path class="route" id="mfmRNoise" d="M166 123 H200"/>
+											<path class="route" id="mfmRCtx" d="M166 179 H200"/>
+											<path class="route" id="mfmRWin" d="M330 153 H388"/>
+											<path class="route" id="mfmRVel" d="M690 153 H760"/>
+											<path class="route" id="mfmRBack" d="M805 181 V214 H265 V198"/>
+											<path class="route" id="mfmROut" d="M850 153 H880"/>
+											<path class="route" id="mfmRNext" d="M1046 153 H1064 V238 H91 V198"/>
+											<g id="mfmDots"></g>
+
+											<!-- inputs -->
+											<rect class="box" id="mfmBCtl" x="16" y="30" width="150" height="42" rx="6"/>
+											<text x="91" y="48" text-anchor="middle">Per-frame controls</text>
+											<text class="sub" x="91" y="63" text-anchor="middle">action · seat · XY target</text>
+											<rect class="box" id="mfmBNoise" x="16" y="104" width="150" height="38" rx="6" style="--on: var(--t-loop)"/>
+											<text x="91" y="120" text-anchor="middle">Gaussian noise</text>
+											<text class="sub" x="91" y="134" text-anchor="middle">one window of frames</text>
+											<rect class="box" id="mfmBCtx" x="16" y="160" width="150" height="38" rx="6" style="--on: var(--t-ref)"/>
+											<text x="91" y="176" text-anchor="middle">Pose context</text>
+											<text class="sub" x="91" y="190" text-anchor="middle">recent clean poses</text>
+
+											<!-- the window being integrated: clean context frames followed by the frames that start as noise -->
+											<rect class="box" id="mfmBWin" x="200" y="104" width="130" height="94" rx="6" style="--on: var(--t-loop)"/>
+											<text x="265" y="124" text-anchor="middle">Motion window</text>
+											<g id="mfmWindow">
+												<rect class="ctx-cell" x="211" y="134" width="10" height="16" rx="2"/><rect class="ctx-cell" x="225" y="134" width="10" height="16" rx="2"/>
+												<rect class="noisy-cell" x="239" y="134" width="10" height="16" rx="2"/><rect class="noisy-cell" x="253" y="134" width="10" height="16" rx="2"/><rect class="noisy-cell" x="267" y="134" width="10" height="16" rx="2"/>
+												<rect class="noisy-cell" x="281" y="134" width="10" height="16" rx="2"/><rect class="noisy-cell" x="295" y="134" width="10" height="16" rx="2"/><rect class="noisy-cell" x="309" y="134" width="10" height="16" rx="2"/>
+											</g>
+											<text class="sub" x="265" y="170" text-anchor="middle">context + noisy frames</text>
+											<text class="sub" x="265" y="184" text-anchor="middle">at flow time t</text>
+
+											<!-- attention blocks inside the transformer -->
+											<rect class="box" id="mfmBSA" x="388" y="120" width="142" height="66" rx="6" style="--on: var(--t-loop)"/>
+											<text x="459" y="140" text-anchor="middle">Temporal</text>
+											<text x="459" y="155" text-anchor="middle">self-attention</text>
+											<text class="sub" x="459" y="172" text-anchor="middle">connects the frames</text>
+											<rect class="box" id="mfmBCA" x="540" y="120" width="142" height="66" rx="6"/>
+											<text x="611" y="140" text-anchor="middle">Frame-wise</text>
+											<text x="611" y="155" text-anchor="middle">cross-attention</text>
+											<text class="sub" x="611" y="172" text-anchor="middle">each frame ↔ its controls</text>
+
+											<!-- integration -->
+											<text class="wl t-loop" x="725" y="145" text-anchor="middle">velocity</text>
+											<rect class="box" id="mfmBEuler" x="760" y="125" width="90" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="805" y="150" text-anchor="middle">Euler step</text>
+											<text class="sub" x="805" y="166" text-anchor="middle">x + Δt · v</text>
+											<text class="wl t-loop" x="535" y="209" text-anchor="middle">next step, t + Δt</text>
+
+											<!-- output -->
+											<g class="pose" aria-hidden="true">
+												<g transform="translate(906 88) scale(0.85) translate(-956 -135)"><circle cx="956" cy="135" r="5"/><path d="M956 140V161M943 147H969M943 147l-10 10-6-3M969 147l8 12 9-4M956 161l-10 13M956 161l10 13"/></g>
+												<g transform="translate(962 88) scale(0.85) translate(-1034 -135)"><circle cx="1034" cy="135" r="5"/><path d="M1034 140V161M1021 147H1047M1021 147l-9 10 7 6M1047 147l8 8 9-12M1034 161l-10 13M1034 161l10 13"/></g>
+												<g transform="translate(1018 88) scale(0.85) translate(-1112 -135)"><circle cx="1112" cy="135" r="5"/><path d="M1112 140V161M1099 147H1125M1099 147l-10-6-7 10M1125 147l6 15 10 3M1112 161l-10 13M1112 161l10 13"/></g>
+											</g>
+											<g id="mfmFrames">
+												<rect class="cell" x="880" y="145" width="10" height="16" rx="2"/><rect class="cell" x="894" y="145" width="10" height="16" rx="2"/><rect class="cell" x="908" y="145" width="10" height="16" rx="2"/><rect class="cell" x="922" y="145" width="10" height="16" rx="2"/>
+												<rect class="cell" x="936" y="145" width="10" height="16" rx="2"/><rect class="cell" x="950" y="145" width="10" height="16" rx="2"/><rect class="cell" x="964" y="145" width="10" height="16" rx="2"/><rect class="cell" x="978" y="145" width="10" height="16" rx="2"/>
+												<rect class="cell" x="992" y="145" width="10" height="16" rx="2"/><rect class="cell" x="1006" y="145" width="10" height="16" rx="2"/><rect class="cell" x="1020" y="145" width="10" height="16" rx="2"/><rect class="cell" x="1034" y="145" width="10" height="16" rx="2"/>
+											</g>
+											<text class="sub" x="962" y="178" text-anchor="middle">body · hand · face trajectories</text>
+											<text class="wl t-ref" x="560" y="233" text-anchor="middle">the last poses become the clean context of the next window</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="mfmFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										Sampling in the flow-matching motion model. A window starts as Gaussian noise next to a few clean context poses. At every Euler step the transformer predicts a velocity: temporal self-attention connects the frames, and each frame cross-attends to its own action, seat and spatial-target embeddings.
+										The integrated window gives body, hand and face trajectories, and its last poses become the context of the next window. Training follows the straight path x<sub>t</sub> = (1 − t) ε + t x and supervises the generated frames, while the context stays clean.
+									</p>
+									<button id="mfmFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
 						</div>
 					</div>
+
+					<!-- More detail, opened from the button under the abstract -->
+					<dialog id="mfmSampling" class="rd-modal narrow" aria-labelledby="mfmSamplingTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Sampling details</p>
+								<h3 id="mfmSamplingTitle">How the example was generated</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>The example is a 21-second sequence of a blackjack dealer at 30 frames per second. Eight frames of pose context start it, and the model generates the 630 frames that follow, window after window, each window continuing from the last clean poses of the one before. Sampling integrates the velocity field with 50 Euler steps, a classifier-free guidance scale of 2.5 and a timestep shift of 2. Only the pose is generated: the background is a static image. These are the settings of this example, not a speed measurement.</p>
+							<h4 class="rd-notes-title">The action timeline that drives the example</h4>
+							<div class="rd-bars" id="mfmGantt"></div>
+							<h4 class="rd-notes-title">What the model contributes</h4>
+							<ul class="rd-notes">
+								<li><b>Time-aligned control.</b> Action transitions and spatial targets are specified at frame resolution.</li>
+								<li><b>Coordinated pose generation.</b> Body, hands and face share a single motion representation.</li>
+								<li><b>Longer sequences by continuation.</b> Recent generated poses connect successive motion segments.</li>
+							</ul>
+						</div>
+					</dialog>
+
+				</article>
+
+				<!-- ===== Human Motion Modeling via GPT: one screen = teaser (watch) · abstract · method figure ===== -->
+				<article id="mgpt" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0 flex-1 basis-[26rem]">
+								<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Human Motion Modeling via <span class="normal-case">GPT</span></h3>
+								<p class="mt-1 text-sm leading-relaxed [text-wrap:balance]">Streaming generation of full-body motion from game commands, one command at a time, as a sequence of discrete motion tokens.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.75rem)] sm:gap-x-6">
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">faster than real time, on one H100</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">45–60×</dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">from a command to a complete generated action</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">38–103<span class="text-base">&nbsp;ms</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">parameters in the transformer</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">15<span class="text-base">&nbsp;M</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: a generated round and the commands that produced it, in order -->
+							<section aria-label="Motion sample" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">A whole round, generated one command at a time.</p>
+								</div>
+								<div class="rd-stage">
+									<video id="mgptVideo" src="res/mgpt/motion_teaser.mp4" poster="res/mgpt/motion_teaser.jpg" muted loop playsinline preload="metadata" aria-label="Generated motion of a blackjack dealer through one round, drawn as a 2D skeleton with the positions of the cards"></video>
+									<div class="rd-ctrl">
+										<button id="mgptRestart" type="button" aria-label="Restart video"><i class="fas fa-rotate-left"></i></button>
+										<button id="mgptPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
+									</div>
+									<div class="mgpt-bar"><span id="mgptBar"></span></div>
+								</div>
+								<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Commands of the round, in order; choose one to jump to it">
+									<button type="button" class="rd-chip" data-t="1.1" aria-current="false">Close bets</button>
+									<button type="button" class="rd-chip" data-t="2.0" aria-current="false">Deal initial hands</button>
+									<button type="button" class="rd-chip" data-t="14.2" aria-current="false">Call + hit, player 3</button>
+									<button type="button" class="rd-chip" data-t="21.0" aria-current="false">Call + hit, player 5</button>
+									<button type="button" class="rd-chip" data-t="26.7" aria-current="false">Reveal hole card</button>
+									<button type="button" class="rd-chip" data-t="30.0" aria-current="false">Discard</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									A live dealer has to act on command: the game engine decides what happens next, and the body must carry it out while the round is still being played.
+									Commands arrive one at a time, never as a script known in advance.
+									<span class="font-semibold text-valka-black dark:text-valka-white">Motion-GPT</span> treats a round as a <span class="font-semibold text-valka-black dark:text-valka-white">single sequence of discrete tokens</span>.
+									A convolutional FSQ autoencoder compresses every four frames of full-body pose (body, face and hands) into one code.
+									A small decoder-only transformer reads a stream of interleaved commands, card targets and motion, and predicts the next motion token, or END when the action is finished.
+									One KV cache lives for the whole round, so each command is answered in the context of everything generated so far.
+									A lightweight head on the hidden state reports the state of every card for the downstream renderer.
+								</p>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="mgptMethod">Method Details</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="mgptFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 226" role="img" aria-labelledby="mgptFigCap">
+											<defs>
+												<marker id="mgptArInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="mgptArRef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="mgptArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every motion token -->
+											<rect class="loop-region" x="356" y="4" width="502" height="212" rx="10"/>
+											<text class="wl t-loop" x="370" y="21">one step per motion token<tspan id="mgptStep"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-ink" x1="872" y1="13" x2="896" y2="13"/><text class="sub" x="904" y="16.5">Command: one per action</text>
+											<line class="wire w-ref" x1="872" y1="31" x2="896" y2="31"/><text class="sub" x="904" y="34.5">Prompt: the round so far</text>
+											<line class="wire w-loop" x1="872" y1="49" x2="896" y2="49"/><text class="sub" x="904" y="52.5">Tokens: one after another</text>
+
+											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-ink" d="M166 51 H191" marker-end="url(#mgptArInk)"/>
+											<path class="wire w-ink" d="M332 51 H371" marker-end="url(#mgptArInk)"/>
+											<path class="wire w-ref" d="M166 171 H191" marker-end="url(#mgptArRef)"/>
+											<path class="wire w-ref" d="M332 171 H371" marker-end="url(#mgptArRef)"/>
+											<path class="wire w-loop" d="M552 88 H689" marker-end="url(#mgptArLoop)"/>
+											<path class="wire w-loop" d="M621 88 V124 H553" marker-end="url(#mgptArLoop)"/>
+											<circle class="m-loop" cx="621" cy="88" r="3"/>
+											<path class="wire w-loop" d="M552 166 H689" marker-end="url(#mgptArLoop)"/>
+											<path class="wire w-loop" d="M840 88 H885" marker-end="url(#mgptArLoop)"/>
+											<path class="wire w-loop" d="M840 166 H885" marker-end="url(#mgptArLoop)"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="mgptRCmd" d="M166 51 H372"/>
+											<path class="route" id="mgptRPrompt" d="M166 171 H372"/>
+											<path class="route" id="mgptRTok" d="M552 88 H690"/>
+											<path class="route" id="mgptRHid" d="M552 166 H690"/>
+											<path class="route" id="mgptRBack" d="M621 88 V124 H552"/>
+											<path class="route" id="mgptROut" d="M840 88 H890"/>
+											<path class="route" id="mgptRCard" d="M840 166 H890"/>
+											<g id="mgptDots"></g>
+
+											<!-- command path -->
+											<rect class="box" id="mgptBCmd" x="16" y="30" width="150" height="42" rx="6"/>
+											<text x="91" y="48" text-anchor="middle">Game command</text>
+											<text class="sub" x="91" y="63" text-anchor="middle">one at a time, live</text>
+											<rect class="box" id="mgptBCtl" x="192" y="30" width="140" height="42" rx="6"/>
+											<text x="262" y="48" text-anchor="middle">Control block</text>
+											<text class="sub" x="262" y="63" text-anchor="middle">action · target · ordinal</text>
+
+											<!-- in-context prompt -->
+											<rect class="box" id="mgptBRound" x="16" y="150" width="150" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="91" y="168" text-anchor="middle">Round so far</text>
+											<text class="sub" x="91" y="183" text-anchor="middle">start pose + past motion</text>
+											<rect class="box" id="mgptBTok" x="192" y="150" width="140" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="262" y="168" text-anchor="middle">Motion tokenizer</text>
+											<text class="sub" x="262" y="183" text-anchor="middle">FSQ · 4 frames → 1 token</text>
+
+											<!-- transformer -->
+											<rect class="box" id="mgptBGpt" x="372" y="30" width="180" height="162" rx="6" style="--on: var(--t-loop)"/>
+											<text x="462" y="97" text-anchor="middle" style="font-size: 15px; font-weight: 600">Motion-GPT</text>
+											<text class="sub" x="462" y="116" text-anchor="middle">decoder-only transformer</text>
+											<text class="sub" x="462" y="131" text-anchor="middle">15 M parameters</text>
+											<text class="sub" x="462" y="146" text-anchor="middle">one KV cache for the whole round</text>
+
+											<!-- motion-token loop -->
+											<text class="wl t-loop" x="621" y="80" text-anchor="middle">motion token</text>
+											<text class="wl t-loop" x="629" y="113">fed back</text>
+											<rect class="box" id="mgptBDec" x="690" y="62" width="150" height="52" rx="6" style="--on: var(--t-loop)"/>
+											<text x="765" y="85" text-anchor="middle">FSQ decoder</text>
+											<text class="sub" x="765" y="100" text-anchor="middle">1 token → 4 frames of pose</text>
+
+											<!-- card head -->
+											<text class="wl t-loop" x="621" y="158" text-anchor="middle">hidden state</text>
+											<rect class="box" id="mgptBCard" x="690" y="140" width="150" height="52" rx="6" style="--on: var(--t-loop)"/>
+											<text x="765" y="163" text-anchor="middle">Card head</text>
+											<text class="sub" x="765" y="178" text-anchor="middle">trained on the frozen GPT</text>
+
+											<!-- outputs: four frames of pose per token, and the state of every card -->
+											<g id="mgptFrames">
+												<rect class="cell" x="890" y="80" width="8" height="16" rx="2"/><rect class="cell" x="900" y="80" width="8" height="16" rx="2"/><rect class="cell" x="910" y="80" width="8" height="16" rx="2"/><rect class="cell" x="920" y="80" width="8" height="16" rx="2"/>
+												<rect class="cell" x="934" y="80" width="8" height="16" rx="2"/><rect class="cell" x="944" y="80" width="8" height="16" rx="2"/><rect class="cell" x="954" y="80" width="8" height="16" rx="2"/><rect class="cell" x="964" y="80" width="8" height="16" rx="2"/>
+												<rect class="cell" x="978" y="80" width="8" height="16" rx="2"/><rect class="cell" x="988" y="80" width="8" height="16" rx="2"/><rect class="cell" x="998" y="80" width="8" height="16" rx="2"/><rect class="cell" x="1008" y="80" width="8" height="16" rx="2"/>
+												<rect class="cell" x="1022" y="80" width="8" height="16" rx="2"/><rect class="cell" x="1032" y="80" width="8" height="16" rx="2"/><rect class="cell" x="1042" y="80" width="8" height="16" rx="2"/><rect class="cell" x="1052" y="80" width="8" height="16" rx="2"/>
+											</g>
+											<text class="sub" x="975" y="112" text-anchor="middle">2D pose · 124 keypoints · 30 fps</text>
+											<rect class="box" id="mgptBC1" x="890" y="144" width="82" height="20" rx="10" style="--on: var(--t-loop)"/>
+											<rect class="box" id="mgptBC2" x="978" y="144" width="82" height="20" rx="10" style="--on: var(--t-loop)"/>
+											<rect class="box" id="mgptBC3" x="890" y="168" width="82" height="20" rx="10" style="--on: var(--t-loop)"/>
+											<rect class="box" id="mgptBC4" x="978" y="168" width="82" height="20" rx="10" style="--on: var(--t-loop)"/>
+											<text class="wl" x="931" y="157.5" text-anchor="middle">position</text>
+											<text class="wl" x="1019" y="157.5" text-anchor="middle">on the table</text>
+											<text class="wl" x="931" y="181.5" text-anchor="middle">face up / down</text>
+											<text class="wl" x="1019" y="181.5" text-anchor="middle">moving</text>
+											<text class="sub" x="975" y="204" text-anchor="middle">card state, every frame</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="mgptFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										Inference in Motion-GPT. The round so far, its start pose and the motion generated since, is the in-context prompt, held in one KV cache. Each game command becomes a control block, and the transformer then writes motion tokens one after another, feeding each back, until it predicts END.
+										The FSQ decoder turns every token into four frames of pose, and the card head reads the hidden state to report where each card is, whether it is on the table, face up or face down, and whether it is moving.
+									</p>
+									<button id="mgptFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
+						</div>
+					</div>
+
+					<!-- More detail, opened from the button under the abstract -->
+					<dialog id="mgptMethod" class="rd-modal narrow" aria-labelledby="mgptMethodTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Method details</p>
+								<h3 id="mgptMethodTitle">How Motion-GPT turns game commands into motion</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>A live dealer has to act on command. The game engine decides what happens next (deal the opening cards, call a seat for action, clear the table) and the body has to carry it out at once, while the round is still being played. The commands arrive one at a time, never as a script known in advance, so the model has to answer each of them in the context of everything that has already happened at the table. The architecture is our own design, built on ideas from discrete codec language models.</p>
+							<h4 class="rd-notes-title">What a command is</h4>
+							<p>A command is an action plus the places on the table it refers to: <em>deal the opening cards</em> carries a spot for every seat, <em>call for action</em> carries the seat being called. The model answers each one with motion: every frame of body, face and hands, and where each card is, until that action is finished.</p>
+							<h4 class="rd-notes-title">Three parts</h4>
+							<ul class="rd-notes">
+								<li><b>Motion tokenizer.</b> A convolutional FSQ autoencoder compresses every four frames of full-body pose (body, face and hands, with the hands weighted up) into one code. Its decoder turns each code back into pose.</li>
+								<li><b>Transformer.</b> A decoder-only transformer with 15 M parameters reads a stream in which commands, card targets and motion are interleaved, and predicts the next motion token, or END when the action is finished. One KV cache lives for the whole round, so a command that arrives in the middle of it is answered in the context of everything generated so far, without re-reading that history.</li>
+								<li><b>Card head.</b> A lightweight head, trained on the frozen transformer, reads its hidden state and reports for every card where it is, whether it is on the table at all, whether it lies face up or face down, and whether it is moving: the signal a downstream renderer needs to draw the table.</li>
+							</ul>
+							<h4 class="rd-notes-title">Size and speed</h4>
+							<p>The model is small enough to train in under an hour on one GPU. On one H100 it generates motion 45–60× faster than real time, and a complete action is ready 38–103&nbsp;ms after its command arrives, so it runs beside the renderer rather than competing with it.</p>
+						</div>
+					</dialog>
+
 				</article>
 
 				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
@@ -687,7 +1119,7 @@
 				</article>
 
 				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
-				<article id="tts" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-3">
+				<article id="tts" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
 					<div class="p-5 sm:p-6">
 
 						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -731,15 +1163,15 @@
 									<div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
 										<span class="font-semibold text-valka-black dark:text-valka-white">Andrew</span>
 										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Andrew, reference emotion">
-											<button type="button" class="tts-chip" data-ref="andrew_composure" aria-pressed="false">Composure</button>
-											<button type="button" class="tts-chip" data-ref="andrew_contentment" aria-pressed="false">Contentment</button>
-											<button type="button" class="tts-chip" data-ref="andrew_anticipation" aria-pressed="false">Anticipation</button>
-											<button type="button" class="tts-chip" data-ref="andrew_elation" aria-pressed="true">Elation</button>
-											<button type="button" class="tts-chip" data-ref="andrew_dejection" aria-pressed="false">Dejection</button>
+											<button type="button" class="rd-chip" data-ref="andrew_composure" aria-pressed="false">Composure</button>
+											<button type="button" class="rd-chip" data-ref="andrew_contentment" aria-pressed="false">Contentment</button>
+											<button type="button" class="rd-chip" data-ref="andrew_anticipation" aria-pressed="false">Anticipation</button>
+											<button type="button" class="rd-chip" data-ref="andrew_elation" aria-pressed="true">Elation</button>
+											<button type="button" class="rd-chip" data-ref="andrew_dejection" aria-pressed="false">Dejection</button>
 										</div>
 										<span class="font-semibold text-valka-black dark:text-valka-white">Jillian</span>
 										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Jillian, reference emotion">
-											<button type="button" class="tts-chip" data-ref="jillian_composure" aria-pressed="false">Composure</button>
+											<button type="button" class="rd-chip" data-ref="jillian_composure" aria-pressed="false">Composure</button>
 										</div>
 									</div>
 									<div class="tts-player mt-3" id="ttsRef">
@@ -755,8 +1187,8 @@
 										<p class="rd-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
 										<div class="flex items-center gap-1.5">
 											<span class="mr-0.5 text-[11px] text-valka-grey3 dark:text-valka-grey2">Target text</span>
-											<button type="button" class="tts-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
-											<button type="button" class="tts-chip" data-text="s2" aria-pressed="false" aria-label="Target text B">B</button>
+											<button type="button" class="rd-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
+											<button type="button" class="rd-chip" data-text="s2" aria-pressed="false" aria-label="Target text B">B</button>
 										</div>
 									</div>
 									<div class="tts-player mt-3" id="ttsGen">
@@ -1700,6 +2132,219 @@
 				restart: function () { emitted = 0; setFrames(0); },
 				// still: every frame of the output strip filled
 				still: function () { setFrames(frames.length); blockLabel.textContent = ''; }
+			});
+		})();
+
+		// ---------- Video teasers: play while on screen, pause and resume from a round button ----------
+		// o.onFrame() runs on every animation frame while the video plays, and once after a seek, a pause or a resize.
+		// Returns { seek(t) }, which jumps to t seconds and plays from there.
+		function rdVideoTeaser(o) {
+			var video = o.video, btn = o.playBtn, stage = video.parentNode;
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var raf = 0, visible = false, userPaused = reduce;
+
+			function frame() { raf = 0; o.onFrame(); if (visible && !video.paused) raf = requestAnimationFrame(frame); }
+			function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
+			function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+			function toggle() {
+				userPaused = !video.paused;
+				if (video.paused) play(); else video.pause();
+			}
+			function setButton() {
+				btn.firstElementChild.className = video.paused ? 'fas fa-play' : 'fas fa-pause';
+				btn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+			}
+			function seek(t) {
+				var go = function () { video.currentTime = Math.max(0, Math.min(t, (video.duration || t + 1) - 0.1)); };
+				if (video.readyState >= 1) go(); else video.addEventListener('loadedmetadata', go, { once: true }); // also before the metadata has loaded
+				userPaused = false; play();
+			}
+			btn.addEventListener('click', toggle);
+			video.addEventListener('click', toggle);
+			['play', 'pause', 'seeked', 'loadeddata'].forEach(function (ev) {
+				video.addEventListener(ev, function () { setButton(); redraw(); });
+			});
+			if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(stage); else window.addEventListener('resize', redraw);
+
+			// play only while the video is on screen, and never on its own when reduced motion is requested
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (entries) {
+					visible = entries[0].isIntersecting;
+					if (!visible) video.pause(); else if (!userPaused) play();
+					redraw();
+				}, { threshold: 0.25 }).observe(stage);
+			} else { visible = true; if (!userPaused) play(); }
+
+			setButton();
+			redraw();
+			return { seek: seek };
+		}
+
+		// ---------- Motion via Flow Matching: video teaser, its action timeline, and the same timeline in the dialog ----------
+		(function () {
+			var root = document.getElementById('mfm');
+			if (!root) return;
+
+			var FPS = 30, FRAMES = 638;
+			// [first frame, action, what conditions it]. The first 8 frames are the pose context the generation starts from.
+			var SEGMENTS = [
+				[0, 'Initial pose context', '8 frames'],
+				[8, 'Close bets', 'action'],
+				[38, 'Initial deal, first card', 'action + player seat'],
+				[83, 'Initial deal, second card', 'action + player seat'],
+				[128, 'Call for action', 'action + spatial target'],
+				[248, 'Hit', 'action + spatial target'],
+				[308, 'Reveal hole card', 'action'],
+				[383, 'Dealer hits', 'action + spatial target'],
+				[443, 'Discard', 'action']
+			];
+			function end(k) { return k + 1 < SEGMENTS.length ? SEGMENTS[k + 1][0] : FRAMES; }
+
+			var video = document.getElementById('mfmVideo');
+			var line = document.getElementById('mfmLine'), head = document.getElementById('mfmHead');
+			var action = document.getElementById('mfmAction'), cond = document.getElementById('mfmCond'), time = document.getElementById('mfmTime');
+			var current = -1;
+
+			var teaser = rdVideoTeaser({
+				video: video, playBtn: document.getElementById('mfmPlay'),
+				onFrame: function () {
+					var f = Math.min(FRAMES - 0.001, video.currentTime * FPS), k = 0;
+					while (k + 1 < SEGMENTS.length && f >= SEGMENTS[k + 1][0]) k++;
+					if (k !== current) {
+						current = k;
+						segs.forEach(function (b, i) { b.setAttribute('aria-current', i === k); });
+						action.textContent = SEGMENTS[k][1]; cond.textContent = SEGMENTS[k][2];
+					}
+					var b = segs[k];
+					head.style.left = (b.offsetLeft + (f - SEGMENTS[k][0]) / (end(k) - SEGMENTS[k][0]) * b.offsetWidth) + 'px';
+					time.textContent = (f / FPS).toFixed(1) + ' / ' + (FRAMES / FPS).toFixed(1) + ' s';
+				}
+			});
+
+			var segs = SEGMENTS.map(function (s, k) {
+				var b = document.createElement('button');
+				b.type = 'button';
+				b.className = 'mfm-seg' + (k === 0 ? ' ctx' : '');
+				b.style.setProperty('--n', end(k) - s[0]);
+				b.title = s[1] + ' (' + s[2] + ')';
+				b.setAttribute('aria-label', 'Jump to: ' + s[1] + ', ' + s[2]);
+				b.addEventListener('click', function () { teaser.seek(s[0] / FPS + 0.02); });
+				line.insertBefore(b, head);
+				return b;
+			});
+
+			// the same timeline as rows of the "Sampling Details" dialog
+			document.getElementById('mfmGantt').innerHTML = SEGMENTS.map(function (s, k) {
+				var n = end(k) - s[0];
+				return '<div class="rd-bar-row' + (k === 0 ? ' ctx' : '') + '" title="Frames ' + s[0] + ' to ' + (end(k) - 1) + '">' +
+					'<span class="name">' + s[1] + '</span><span class="cond">' + s[2] + '</span>' +
+					'<span class="track"><span class="bar" style="margin-left: ' + (s[0] / FRAMES * 100).toFixed(2) + '%; width: ' + (n / FRAMES * 100).toFixed(2) + '%"></span></span>' +
+					'<span class="val">' + (n / FPS).toFixed(1) + ' s</span></div>';
+			}).join('');
+		})();
+
+		// ---------- Motion via Flow Matching: method figure animation ----------
+		// For every window: noise and the clean context form the window, a few Euler steps move it from noise to motion
+		// (transformer, velocity, step), and the last poses of the finished window become the context of the next one.
+		(function () {
+			var fig = document.getElementById('mfmFig');
+			if (!fig) return;
+
+			var $ = function (id) { return document.getElementById(id); };
+			var stepLabel = $('mfmStep');
+			var noisy = Array.prototype.slice.call(fig.querySelectorAll('.noisy-cell'));
+			var frames = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var WINDOWS = 2, EULER = 3, FRAMES_PER_WINDOW = frames.length / WINDOWS;
+			var emitted = 0;
+
+			var steps = [];
+			for (var w = 1; w <= WINDOWS; w++) {
+				steps.push({ win: w, t: 0, fresh: true, dur: 1300, routes: [['mfmRNoise', 'loop'], ['mfmRCtx', 'ref']], on: ['mfmBNoise', 'mfmBCtx', 'mfmBWin'] });
+				for (var n = 1; n <= EULER; n++) {
+					steps.push({ win: w, t: (n - 1) / EULER, dur: 1000, routes: [['mfmRWin', 'loop'], ['mfmRCtl', 'ctl']], on: ['mfmBCtl', 'mfmBDit', 'mfmBSA', 'mfmBCA'] });
+					steps.push({ win: w, t: (n - 1) / EULER, dur: 650, routes: [['mfmRVel', 'loop']], on: ['mfmBEuler'] });
+					if (n < EULER) steps.push({ win: w, t: n / EULER, clean: n / EULER, dur: 950, routes: [['mfmRBack', 'loop']], on: ['mfmBEuler', 'mfmBWin'] });
+					else steps.push({ win: w, t: 1, clean: 1, emit: true, dur: 900, routes: [['mfmROut', 'loop']], on: ['mfmBEuler'] });
+				}
+				steps.push({ win: w, dur: 1700, routes: [['mfmRNext', 'ref']], on: ['mfmBCtx'] });
+			}
+			function setNoisy(a) { noisy.forEach(function (c) { c.style.fillOpacity = a; }); } // 0.12 = noise, 1 = motion
+			function setFrames(k) { frames.forEach(function (c, i) { c.classList.toggle('on', i < k); }); }
+
+			rdAnimateFigure({
+				fig: fig, dots: $('mfmDots'), toggle: $('mfmFigToggle'), steps: steps,
+				colors: { ctl: 'var(--t-ink)', ref: 'var(--t-ref)', loop: 'var(--t-loop)' },
+				enter: function (s) {
+					if (s.fresh) setNoisy(0.12);
+					stepLabel.textContent = ' · window ' + s.win + (s.t != null ? ', t = ' + s.t.toFixed(2) : '');
+				},
+				progress: function () {},
+				done: function (s) {
+					if (s.clean) setNoisy(0.12 + 0.88 * s.clean);
+					if (s.emit) { emitted++; setFrames(emitted * FRAMES_PER_WINDOW); }
+				},
+				restart: function () { emitted = 0; setFrames(0); setNoisy(0.12); },
+				// still: an integrated window and every frame of the output strip
+				still: function () { setFrames(frames.length); setNoisy(1); stepLabel.textContent = ''; }
+			});
+		})();
+
+		// ---------- Motion via GPT: video teaser and the commands that index it ----------
+		// Each chip carries the time, in seconds, at which the model starts carrying that command out.
+		(function () {
+			var root = document.getElementById('mgpt');
+			if (!root) return;
+
+			var video = document.getElementById('mgptVideo'), bar = document.getElementById('mgptBar');
+			var chips = Array.prototype.slice.call(root.querySelectorAll('.rd-chip[data-t]'));
+			var lit = -2;
+
+			var teaser = rdVideoTeaser({
+				video: video, playBtn: document.getElementById('mgptPlay'),
+				onFrame: function () {
+					var t = video.currentTime, k = -1; // no chip is lit while the dealer waits for the first command
+					if (video.duration) bar.style.width = (t / video.duration * 100).toFixed(2) + '%';
+					chips.forEach(function (b, i) { if (t >= parseFloat(b.dataset.t)) k = i; });
+					if (k !== lit) { lit = k; chips.forEach(function (b, i) { b.setAttribute('aria-current', i === k); }); }
+				}
+			});
+			chips.forEach(function (b) { b.addEventListener('click', function () { teaser.seek(parseFloat(b.dataset.t) + 0.05); }); });
+			document.getElementById('mgptRestart').addEventListener('click', function () { teaser.seek(0); });
+		})();
+
+		// ---------- Motion via GPT: method figure animation ----------
+		// The round so far is read as the prompt. Then every command becomes a control block and the token loop repeats:
+		// the transformer emits a token, the token is fed back and decoded to four frames, the card head reports the cards.
+		(function () {
+			var fig = document.getElementById('mgptFig');
+			if (!fig) return;
+
+			var $ = function (id) { return document.getElementById(id); };
+			var stepLabel = $('mgptStep');
+			var frames = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var COMMANDS = 2, TOKENS = 2, FRAMES_PER_TOKEN = frames.length / (COMMANDS * TOKENS);
+			var CARD_STATE = ['mgptBC1', 'mgptBC2', 'mgptBC3', 'mgptBC4'];
+			var emitted = 0;
+
+			var steps = [{ dur: 2000, routes: [['mgptRPrompt', 'ref']], on: ['mgptBRound', 'mgptBTok'] }];
+			for (var c = 1; c <= COMMANDS; c++) {
+				steps.push({ cmd: c, dur: 1500, routes: [['mgptRCmd', 'cmd']], on: ['mgptBCmd', 'mgptBCtl'] });
+				for (var k = 1; k <= TOKENS; k++) {
+					steps.push({ cmd: c, tok: k, dur: 1000, routes: [['mgptRTok', 'loop'], ['mgptRHid', 'loop']], on: ['mgptBGpt'] });
+					steps.push({ cmd: c, tok: k, dur: 1100, emit: true, routes: [['mgptROut', 'loop'], ['mgptRCard', 'loop'], ['mgptRBack', 'loop']], on: ['mgptBDec', 'mgptBCard'].concat(CARD_STATE) });
+				}
+			}
+			function setFrames(n) { frames.forEach(function (cell, i) { cell.classList.toggle('on', i < n); }); }
+
+			rdAnimateFigure({
+				fig: fig, dots: $('mgptDots'), toggle: $('mgptFigToggle'), steps: steps,
+				colors: { cmd: 'var(--t-ink)', ref: 'var(--t-ref)', loop: 'var(--t-loop)' },
+				enter: function (s) { stepLabel.textContent = s.cmd ? ' · command ' + s.cmd + (s.tok ? ', token ' + s.tok : '') : ''; },
+				progress: function () {},
+				done: function (s) { if (s.emit) { emitted++; setFrames(emitted * FRAMES_PER_TOKEN); } },
+				restart: function () { emitted = 0; setFrames(0); },
+				// still: every frame of the output strip filled
+				still: function () { setFrames(frames.length); stepLabel.textContent = ''; }
 			});
 		})();
 	</script>
