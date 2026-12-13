@@ -1154,6 +1154,245 @@
 
 				</article>
 
+				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
+				<article id="tts" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0">
+								<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+									<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Emotion-enabled Text-to-Speech Synthesis</h3>
+									<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
+								</div>
+								<p class="mt-1 text-sm leading-relaxed">Clones a voice and its emotion from a few seconds of audio, and streams speech in real time.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.25rem)] sm:gap-x-6">
+								<div class="flex flex-col" title="Seed-TTS-eval test-en: 1,088 sentences, one sampling draw, Whisper-large-v3 transcripts. Real recordings score 1.92% under the same protocol. test-en was used as a validation set during fine-tuning, not for training.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">word error rate on Seed‑TTS‑eval</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">1.38<span class="text-base">%</span></dd>
+								</div>
+								<div class="flex flex-col" title="Median time from the start of synthesis to the first audio chunk, in streaming mode, one request at a time on an idle NVIDIA H100.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">median time to first audio, one H100</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">178<span class="text-base">&nbsp;ms</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">streamed output, 25 frames per second</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">24<span class="text-base">&nbsp;kHz</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: reference recording in, generated speech out -->
+							<section aria-label="Audio samples" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-headphones mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Listen</h4>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">One model, one sentence. Only the reference recording changes.</p>
+								</div>
+
+								<div class="tts-track" style="--c: var(--t-ref)">
+									<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+										<p class="rd-label" style="color: var(--t-ref-ink)">Reference recording</p>
+										<p id="ttsRefMeta" class="text-[11px] text-valka-grey3 dark:text-valka-grey2"></p>
+									</div>
+									<div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Andrew</span>
+										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Andrew, reference emotion">
+											<button type="button" class="rd-chip" data-ref="andrew_composure" aria-pressed="false">Composure</button>
+											<button type="button" class="rd-chip" data-ref="andrew_contentment" aria-pressed="false">Contentment</button>
+											<button type="button" class="rd-chip" data-ref="andrew_anticipation" aria-pressed="false">Anticipation</button>
+											<button type="button" class="rd-chip" data-ref="andrew_elation" aria-pressed="true">Elation</button>
+											<button type="button" class="rd-chip" data-ref="andrew_dejection" aria-pressed="false">Dejection</button>
+										</div>
+										<span class="font-semibold text-valka-black dark:text-valka-white">Jillian</span>
+										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Jillian, reference emotion">
+											<button type="button" class="rd-chip" data-ref="jillian_composure" aria-pressed="false">Composure</button>
+										</div>
+									</div>
+									<div class="tts-player mt-3" id="ttsRef">
+										<button type="button" class="tts-play" aria-label="Play reference recording"><i class="fas fa-play"></i></button>
+										<div class="tts-wave" role="slider" tabindex="0" aria-label="Reference recording position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+										<span class="tts-time">0:00</span>
+									</div>
+									<p id="ttsRefText" class="mt-2 min-h-[3rem] text-xs italic leading-4 text-valka-grey3 dark:text-valka-grey2"></p>
+								</div>
+
+								<div class="tts-track" style="--c: var(--t-loop)">
+									<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+										<p class="rd-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
+										<div class="flex items-center gap-1.5">
+											<span class="mr-0.5 text-[11px] text-valka-grey3 dark:text-valka-grey2">Target text</span>
+											<button type="button" class="rd-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
+											<button type="button" class="rd-chip" data-text="s2" aria-pressed="false" aria-label="Target text B">B</button>
+										</div>
+									</div>
+									<div class="tts-player mt-3" id="ttsGen">
+										<button type="button" class="tts-play" aria-label="Play generated speech"><i class="fas fa-play"></i></button>
+										<div class="tts-wave" role="slider" tabindex="0" aria-label="Generated speech position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+										<span class="tts-time">0:00</span>
+									</div>
+									<p id="ttsGenText" class="mt-2 text-xs leading-4 text-valka-black dark:text-valka-white"></p>
+								</div>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									<span class="font-semibold text-valka-black dark:text-valka-white">valkaTTS</span> is a voice-cloning text-to-speech model in which emotion is controlled by example:
+									given a sentence and a few seconds of reference speech, it continues in that speaker's voice and delivery.
+									Speech is modeled as 40&nbsp;ms frames of codec tokens, one semantic token for <em>what</em> is said and several acoustic tokens for <em>how</em> it sounds.
+									An autoregressive transformer writes the semantic token of each frame; a smaller predictor completes the frame level by level.
+									Frames are decoded as they arrive, so audio starts before the sentence is finished.
+									Training has four stages: pretraining, clean-speech fine-tuning, guidance and model-size distillation, and preference optimization.
+								</p>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="ttsTraining">Training Details</button>
+									<button type="button" class="rd-more-btn" data-modal="ttsEvaluation">Evaluation</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="ttsFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 248" role="img" aria-labelledby="ttsFigCap">
+											<defs>
+												<marker id="ttsArText" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArVoice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="ttsArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every frame -->
+											<rect class="loop-region" x="326" y="52" width="564" height="118" rx="10"/>
+											<text class="wl t-loop" x="890" y="44" text-anchor="end">frame loop · 25 Hz<tspan id="ttsFrame"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-ink" x1="16" y1="101" x2="40" y2="101"/><text class="sub" x="48" y="104.5">Text: encoded once per request</text>
+											<line class="wire w-ref" x1="16" y1="121" x2="40" y2="121"/><text class="sub" x="48" y="124.5">Voice reference: encoded once per request</text>
+											<line class="wire w-loop" x1="16" y1="141" x2="40" y2="141"/><text class="sub" x="48" y="144.5">Frames: written 25× per second of speech</text>
+
+											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-ink" d="M126 24 H165" marker-end="url(#ttsArText)"/>
+											<path class="wire w-ink" d="M286 24 H325" marker-end="url(#ttsArText)"/>
+											<path class="wire w-ink" d="M401 42 V91" marker-end="url(#ttsArText)"/>
+											<path class="wire w-loop" d="M550 124 H669" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M880 124 H949" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M775 92 V72 H500 V91" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-loop" d="M1010 156 V180" marker-end="url(#ttsArLoop)"/>
+											<path class="wire w-ref" d="M186 221 H225" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-ref" d="M356 221 H775 V157" marker-end="url(#ttsArVoice)"/>
+											<path class="wire w-ref" d="M430 221 V157" marker-end="url(#ttsArVoice)"/>
+											<circle class="m-ref" cx="430" cy="221" r="3"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="ttsRText" d="M126 24 H401 V92"/>
+											<path class="route" id="ttsRV1" d="M186 221 H430 V156"/>
+											<path class="route" id="ttsRV2" d="M186 221 H775 V156"/>
+											<path class="route" id="ttsRStep" d="M550 124 H670"/>
+											<path class="route" id="ttsRBack" d="M775 92 V72 H500 V92"/>
+											<path class="route" id="ttsROut" d="M880 124 H1010 V182"/>
+											<g id="ttsDots"></g>
+
+											<!-- text path -->
+											<rect class="box" id="ttsBText" x="16" y="6" width="110" height="36" rx="6"/><text x="71" y="28.5" text-anchor="middle">Text</text>
+											<rect class="box" id="ttsBPhon" x="166" y="6" width="120" height="36" rx="6"/><text x="226" y="28.5" text-anchor="middle">Phonemes</text>
+											<rect class="box" id="ttsBEnc" x="326" y="6" width="150" height="36" rx="6"/><text x="401" y="28.5" text-anchor="middle">Text encoder</text>
+											<text class="wl" x="409" y="70">text states</text>
+
+											<!-- frame loop -->
+											<rect class="box" id="ttsBDec" x="340" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="445" y="121" text-anchor="middle">Autoregressive decoder</text>
+											<text class="sub" x="445" y="138" text-anchor="middle">one step per 40 ms frame</text>
+											<rect class="box" id="ttsBPred" x="670" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="775" y="112" text-anchor="middle">Acoustic token predictor</text>
+											<text class="sub" x="775" y="127" text-anchor="middle">fills the frame, level by level</text>
+											<g id="ttsCells">
+												<rect class="cell" x="724" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="747" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="764" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="781" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="798" y="135" width="12" height="12" rx="2"/>
+												<rect class="cell" x="815" y="135" width="12" height="12" rx="2"/>
+											</g>
+											<rect class="box" id="ttsBCodec" x="950" y="92" width="120" height="64" rx="6" style="--on: var(--t-loop)"/>
+											<text x="1010" y="121" text-anchor="middle">Codec decoder</text>
+											<text class="sub" x="1010" y="138" text-anchor="middle">streaming</text>
+											<text class="wl t-loop" x="609" y="115" text-anchor="middle">semantic token</text>
+											<text class="wl t-loop" x="921" y="115" text-anchor="middle">frame</text>
+											<text class="wl t-loop" x="637" y="66" text-anchor="middle">finished frame, fed back</text>
+											<g id="ttsFigWave"></g>
+											<text class="sub" x="1010" y="240" text-anchor="middle">24 kHz audio, streamed</text>
+
+											<!-- voice path -->
+											<rect class="box" id="ttsBRef" x="16" y="200" width="170" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="101" y="218" text-anchor="middle">Voice reference</text>
+											<text class="sub" x="101" y="233" text-anchor="middle">a few seconds of speech</text>
+											<rect class="box" id="ttsBCenc" x="226" y="200" width="130" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="291" y="225.5" text-anchor="middle">Codec encoder</text>
+											<text class="wl t-ref" x="438" y="191">in-context prompt</text>
+											<text class="wl t-ref" x="783" y="191">voice conditioning</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="ttsFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										Inference in valkaTTS. Text and voice reference are encoded once per request. The frame loop then runs 25 times per second of speech:
+										the decoder emits a semantic token, the predictor adds the acoustic tokens, and the finished frame is fed back as the next input and decoded to audio right away.
+									</p>
+									<button id="ttsFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
+						</div>
+					</div>
+
+					<!-- More detail, opened from the buttons under the abstract -->
+					<dialog id="ttsTraining" class="rd-modal narrow" aria-labelledby="ttsTrainingTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Training details</p>
+								<h3 id="ttsTrainingTitle">How we train</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>All four stages run on our own training code. When a paper offers something the model needs, we implement it, measure it on our own test sets, and keep it only if the numbers and a blind listening test agree. Each stage starts from the weights of the one before.</p>
+							<ol class="rd-stages">
+								<li><h4>Pretraining</h4><p>The model starts from random weights and learns from a large multi-speaker speech corpus.</p><p><b>Purpose:</b> the basics. Reading text aloud, holding a voice, and ending where the sentence ends.</p></li>
+								<li><h4>Fine-tuning on clean speech</h4><p>A short pass over a curated set of clean recordings.</p><p><b>Purpose:</b> move the model's default output from the average of a large, uneven corpus toward studio quality.</p></li>
+								<li><h4>Guidance and model-size distillation</h4><p>Guidance makes the output follow the text and the voice more closely, but it doubles the computation at every step, and a larger model is slower to serve. Distillation trains a student model to reproduce the guided behavior of its teacher in a single pass, and the student can be smaller than the teacher.</p><p><b>Purpose:</b> keep the quality of a large, guided model at a cost that real-time streaming allows.</p></li>
+								<li><h4>Preference optimization</h4><p>The model generates many takes, automatic checks sort them into wanted and unwanted, and the model learns to prefer the wanted kind.</p><p><b>Purpose:</b> remove the rare failures that training on averages does not reach, and follow the delivery of the reference more faithfully.</p></li>
+							</ol>
+						</div>
+					</dialog>
+					<dialog id="ttsEvaluation" class="rd-modal" aria-labelledby="ttsEvaluationTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Evaluation</p>
+								<h3 id="ttsEvaluationTitle">How we measure on public benchmarks against open-source competitors</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>Published numbers are rarely comparable, so we generate and score everything on our own hardware. We ran valkaTTS and seven openly released voice-cloning models on Seed-TTS-eval test-en: 1,088 sentences, each cloned from a short clip of a speaker none of the models was built for. Every model ran once per sentence at the settings its release recommends.</p>
+							<div class="tts-charts" id="ttsCharts"></div>
+							<h4 class="rd-notes-title">How this was measured</h4>
+							<ul class="rd-notes">
+								<li><b>Word error rate</b> is the Seed-TTS-eval measure: Whisper-large-v3 transcribes the output and the transcript is compared with the text. Curly apostrophes in the reference text are mapped to straight ones before scoring; this lowers every model's figure by 0.2 to 0.3 points.</li>
+								<li><b>Speaker similarity</b> is the Seed-TTS-eval SIM: the cosine between WavLM-large speaker embeddings of the output and of the reference clip.</li>
+								<li><b>Time to first audio</b> is the median time from the start of synthesis to the first chunk of audio in each model's streaming mode, one request at a time on an idle NVIDIA H100. Two of the eight models have no streaming mode. First chunks differ in length between models.</li>
+								<li>One sampling draw per model. On 1,088 short sentences, differences in word error rate below about 0.3 points are not evidence of a difference.</li>
+								<li>Our model used test-en as a validation set during fine-tuning. It was not trained on it.</li>
+								<li>Models: Qwen3-TTS-1.7B-Base, CosyVoice3-0.5B-2512, IndexTTS-2, AuK, AuK-Flash, VoxCPM2, ZONOS3-Mini.</li>
+							</ul>
+						</div>
+					</dialog>
+
+				</article>
+
 				<!-- ===== Facial Expression Control: one screen = teaser (watch) · abstract · method figure ===== -->
 				<article id="face" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
 					<div class="p-5 sm:p-6">
@@ -1827,245 +2066,6 @@
 							</ul>
 							<h4 class="rd-notes-title">Training data</h4>
 							<p>The perception pipeline, one set of frozen models, reads real broadcasts into court lines, ball track, player keypoints and camera. The labeled rallies it produces train the renderer.</p>
-						</div>
-					</dialog>
-
-				</article>
-
-				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
-				<article id="tts" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
-					<div class="p-5 sm:p-6">
-
-						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-							<div class="min-w-0">
-								<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-									<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Emotion-enabled Text-to-Speech Synthesis</h3>
-									<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
-								</div>
-								<p class="mt-1 text-sm leading-relaxed">Clones a voice and its emotion from a few seconds of audio, and streams speech in real time.</p>
-							</div>
-							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.25rem)] sm:gap-x-6">
-								<div class="flex flex-col" title="Seed-TTS-eval test-en: 1,088 sentences, one sampling draw, Whisper-large-v3 transcripts. Real recordings score 1.92% under the same protocol. test-en was used as a validation set during fine-tuning, not for training.">
-									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">word error rate on Seed‑TTS‑eval</dt>
-									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">1.38<span class="text-base">%</span></dd>
-								</div>
-								<div class="flex flex-col" title="Median time from the start of synthesis to the first audio chunk, in streaming mode, one request at a time on an idle NVIDIA H100.">
-									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">median time to first audio, one H100</dt>
-									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">178<span class="text-base">&nbsp;ms</span></dd>
-								</div>
-								<div class="flex flex-col">
-									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">streamed output, 25 frames per second</dt>
-									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">24<span class="text-base">&nbsp;kHz</span></dd>
-								</div>
-							</dl>
-						</header>
-
-						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-
-							<!-- 1/3 · Teaser: reference recording in, generated speech out -->
-							<section aria-label="Audio samples" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
-								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-headphones mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Listen</h4>
-									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">One model, one sentence. Only the reference recording changes.</p>
-								</div>
-
-								<div class="tts-track" style="--c: var(--t-ref)">
-									<div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-										<p class="rd-label" style="color: var(--t-ref-ink)">Reference recording</p>
-										<p id="ttsRefMeta" class="text-[11px] text-valka-grey3 dark:text-valka-grey2"></p>
-									</div>
-									<div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
-										<span class="font-semibold text-valka-black dark:text-valka-white">Andrew</span>
-										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Andrew, reference emotion">
-											<button type="button" class="rd-chip" data-ref="andrew_composure" aria-pressed="false">Composure</button>
-											<button type="button" class="rd-chip" data-ref="andrew_contentment" aria-pressed="false">Contentment</button>
-											<button type="button" class="rd-chip" data-ref="andrew_anticipation" aria-pressed="false">Anticipation</button>
-											<button type="button" class="rd-chip" data-ref="andrew_elation" aria-pressed="true">Elation</button>
-											<button type="button" class="rd-chip" data-ref="andrew_dejection" aria-pressed="false">Dejection</button>
-										</div>
-										<span class="font-semibold text-valka-black dark:text-valka-white">Jillian</span>
-										<div class="flex flex-wrap gap-1.5" role="group" aria-label="Jillian, reference emotion">
-											<button type="button" class="rd-chip" data-ref="jillian_composure" aria-pressed="false">Composure</button>
-										</div>
-									</div>
-									<div class="tts-player mt-3" id="ttsRef">
-										<button type="button" class="tts-play" aria-label="Play reference recording"><i class="fas fa-play"></i></button>
-										<div class="tts-wave" role="slider" tabindex="0" aria-label="Reference recording position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-										<span class="tts-time">0:00</span>
-									</div>
-									<p id="ttsRefText" class="mt-2 min-h-[3rem] text-xs italic leading-4 text-valka-grey3 dark:text-valka-grey2"></p>
-								</div>
-
-								<div class="tts-track" style="--c: var(--t-loop)">
-									<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-										<p class="rd-label" style="color: var(--t-loop)">Generated by <span class="normal-case">valkaTTS</span></p>
-										<div class="flex items-center gap-1.5">
-											<span class="mr-0.5 text-[11px] text-valka-grey3 dark:text-valka-grey2">Target text</span>
-											<button type="button" class="rd-chip" data-text="s1" aria-pressed="true" aria-label="Target text A">A</button>
-											<button type="button" class="rd-chip" data-text="s2" aria-pressed="false" aria-label="Target text B">B</button>
-										</div>
-									</div>
-									<div class="tts-player mt-3" id="ttsGen">
-										<button type="button" class="tts-play" aria-label="Play generated speech"><i class="fas fa-play"></i></button>
-										<div class="tts-wave" role="slider" tabindex="0" aria-label="Generated speech position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-										<span class="tts-time">0:00</span>
-									</div>
-									<p id="ttsGenText" class="mt-2 text-xs leading-4 text-valka-black dark:text-valka-white"></p>
-								</div>
-							</section>
-
-							<!-- 1/3 · Abstract -->
-							<section class="flex min-w-0 flex-col lg:col-span-5">
-								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
-								<p class="mt-2 text-sm leading-relaxed">
-									<span class="font-semibold text-valka-black dark:text-valka-white">valkaTTS</span> is a voice-cloning text-to-speech model in which emotion is controlled by example:
-									given a sentence and a few seconds of reference speech, it continues in that speaker's voice and delivery.
-									Speech is modeled as 40&nbsp;ms frames of codec tokens, one semantic token for <em>what</em> is said and several acoustic tokens for <em>how</em> it sounds.
-									An autoregressive transformer writes the semantic token of each frame; a smaller predictor completes the frame level by level.
-									Frames are decoded as they arrive, so audio starts before the sentence is finished.
-									Training has four stages: pretraining, clean-speech fine-tuning, guidance and model-size distillation, and preference optimization.
-								</p>
-								<div class="rd-more">
-									<button type="button" class="rd-more-btn" data-modal="ttsTraining">Training Details</button>
-									<button type="button" class="rd-more-btn" data-modal="ttsEvaluation">Evaluation</button>
-								</div>
-							</section>
-
-							<!-- 1/3 · Method figure -->
-							<figure class="min-w-0 lg:col-span-12">
-								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
-									<div class="min-w-[840px] px-4 py-3">
-										<svg id="ttsFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 248" role="img" aria-labelledby="ttsFigCap">
-											<defs>
-												<marker id="ttsArText" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
-												<marker id="ttsArVoice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
-												<marker id="ttsArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
-											</defs>
-
-											<!-- the part that repeats for every frame -->
-											<rect class="loop-region" x="326" y="52" width="564" height="118" rx="10"/>
-											<text class="wl t-loop" x="890" y="44" text-anchor="end">frame loop · 25 Hz<tspan id="ttsFrame"></tspan></text>
-
-											<!-- legend -->
-											<line class="wire w-ink" x1="16" y1="101" x2="40" y2="101"/><text class="sub" x="48" y="104.5">Text: encoded once per request</text>
-											<line class="wire w-ref" x1="16" y1="121" x2="40" y2="121"/><text class="sub" x="48" y="124.5">Voice reference: encoded once per request</text>
-											<line class="wire w-loop" x1="16" y1="141" x2="40" y2="141"/><text class="sub" x="48" y="144.5">Frames: written 25× per second of speech</text>
-
-											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
-											<path class="wire w-ink" d="M126 24 H165" marker-end="url(#ttsArText)"/>
-											<path class="wire w-ink" d="M286 24 H325" marker-end="url(#ttsArText)"/>
-											<path class="wire w-ink" d="M401 42 V91" marker-end="url(#ttsArText)"/>
-											<path class="wire w-loop" d="M550 124 H669" marker-end="url(#ttsArLoop)"/>
-											<path class="wire w-loop" d="M880 124 H949" marker-end="url(#ttsArLoop)"/>
-											<path class="wire w-loop" d="M775 92 V72 H500 V91" marker-end="url(#ttsArLoop)"/>
-											<path class="wire w-loop" d="M1010 156 V180" marker-end="url(#ttsArLoop)"/>
-											<path class="wire w-ref" d="M186 221 H225" marker-end="url(#ttsArVoice)"/>
-											<path class="wire w-ref" d="M356 221 H775 V157" marker-end="url(#ttsArVoice)"/>
-											<path class="wire w-ref" d="M430 221 V157" marker-end="url(#ttsArVoice)"/>
-											<circle class="m-ref" cx="430" cy="221" r="3"/>
-
-											<!-- routes the animated dots follow -->
-											<path class="route" id="ttsRText" d="M126 24 H401 V92"/>
-											<path class="route" id="ttsRV1" d="M186 221 H430 V156"/>
-											<path class="route" id="ttsRV2" d="M186 221 H775 V156"/>
-											<path class="route" id="ttsRStep" d="M550 124 H670"/>
-											<path class="route" id="ttsRBack" d="M775 92 V72 H500 V92"/>
-											<path class="route" id="ttsROut" d="M880 124 H1010 V182"/>
-											<g id="ttsDots"></g>
-
-											<!-- text path -->
-											<rect class="box" id="ttsBText" x="16" y="6" width="110" height="36" rx="6"/><text x="71" y="28.5" text-anchor="middle">Text</text>
-											<rect class="box" id="ttsBPhon" x="166" y="6" width="120" height="36" rx="6"/><text x="226" y="28.5" text-anchor="middle">Phonemes</text>
-											<rect class="box" id="ttsBEnc" x="326" y="6" width="150" height="36" rx="6"/><text x="401" y="28.5" text-anchor="middle">Text encoder</text>
-											<text class="wl" x="409" y="70">text states</text>
-
-											<!-- frame loop -->
-											<rect class="box" id="ttsBDec" x="340" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
-											<text x="445" y="121" text-anchor="middle">Autoregressive decoder</text>
-											<text class="sub" x="445" y="138" text-anchor="middle">one step per 40 ms frame</text>
-											<rect class="box" id="ttsBPred" x="670" y="92" width="210" height="64" rx="6" style="--on: var(--t-loop)"/>
-											<text x="775" y="112" text-anchor="middle">Acoustic token predictor</text>
-											<text class="sub" x="775" y="127" text-anchor="middle">fills the frame, level by level</text>
-											<g id="ttsCells">
-												<rect class="cell" x="724" y="135" width="12" height="12" rx="2"/>
-												<rect class="cell" x="747" y="135" width="12" height="12" rx="2"/>
-												<rect class="cell" x="764" y="135" width="12" height="12" rx="2"/>
-												<rect class="cell" x="781" y="135" width="12" height="12" rx="2"/>
-												<rect class="cell" x="798" y="135" width="12" height="12" rx="2"/>
-												<rect class="cell" x="815" y="135" width="12" height="12" rx="2"/>
-											</g>
-											<rect class="box" id="ttsBCodec" x="950" y="92" width="120" height="64" rx="6" style="--on: var(--t-loop)"/>
-											<text x="1010" y="121" text-anchor="middle">Codec decoder</text>
-											<text class="sub" x="1010" y="138" text-anchor="middle">streaming</text>
-											<text class="wl t-loop" x="609" y="115" text-anchor="middle">semantic token</text>
-											<text class="wl t-loop" x="921" y="115" text-anchor="middle">frame</text>
-											<text class="wl t-loop" x="637" y="66" text-anchor="middle">finished frame, fed back</text>
-											<g id="ttsFigWave"></g>
-											<text class="sub" x="1010" y="240" text-anchor="middle">24 kHz audio, streamed</text>
-
-											<!-- voice path -->
-											<rect class="box" id="ttsBRef" x="16" y="200" width="170" height="42" rx="6" style="--on: var(--t-ref)"/>
-											<text x="101" y="218" text-anchor="middle">Voice reference</text>
-											<text class="sub" x="101" y="233" text-anchor="middle">a few seconds of speech</text>
-											<rect class="box" id="ttsBCenc" x="226" y="200" width="130" height="42" rx="6" style="--on: var(--t-ref)"/>
-											<text x="291" y="225.5" text-anchor="middle">Codec encoder</text>
-											<text class="wl t-ref" x="438" y="191">in-context prompt</text>
-											<text class="wl t-ref" x="783" y="191">voice conditioning</text>
-										</svg>
-									</div>
-								</div>
-								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
-									<p id="ttsFigCap" class="flex-1">
-										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
-										Inference in valkaTTS. Text and voice reference are encoded once per request. The frame loop then runs 25 times per second of speech:
-										the decoder emits a semantic token, the predictor adds the acoustic tokens, and the finished frame is fed back as the next input and decoded to audio right away.
-									</p>
-									<button id="ttsFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
-								</figcaption>
-							</figure>
-
-						</div>
-					</div>
-
-					<!-- More detail, opened from the buttons under the abstract -->
-					<dialog id="ttsTraining" class="rd-modal narrow" aria-labelledby="ttsTrainingTitle">
-						<div class="rd-modal-head">
-							<div>
-								<p class="rd-label">Training details</p>
-								<h3 id="ttsTrainingTitle">How we train</h3>
-							</div>
-							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
-						</div>
-						<div class="rd-modal-body" tabindex="-1" autofocus>
-							<p>All four stages run on our own training code. When a paper offers something the model needs, we implement it, measure it on our own test sets, and keep it only if the numbers and a blind listening test agree. Each stage starts from the weights of the one before.</p>
-							<ol class="rd-stages">
-								<li><h4>Pretraining</h4><p>The model starts from random weights and learns from a large multi-speaker speech corpus.</p><p><b>Purpose:</b> the basics. Reading text aloud, holding a voice, and ending where the sentence ends.</p></li>
-								<li><h4>Fine-tuning on clean speech</h4><p>A short pass over a curated set of clean recordings.</p><p><b>Purpose:</b> move the model's default output from the average of a large, uneven corpus toward studio quality.</p></li>
-								<li><h4>Guidance and model-size distillation</h4><p>Guidance makes the output follow the text and the voice more closely, but it doubles the computation at every step, and a larger model is slower to serve. Distillation trains a student model to reproduce the guided behavior of its teacher in a single pass, and the student can be smaller than the teacher.</p><p><b>Purpose:</b> keep the quality of a large, guided model at a cost that real-time streaming allows.</p></li>
-								<li><h4>Preference optimization</h4><p>The model generates many takes, automatic checks sort them into wanted and unwanted, and the model learns to prefer the wanted kind.</p><p><b>Purpose:</b> remove the rare failures that training on averages does not reach, and follow the delivery of the reference more faithfully.</p></li>
-							</ol>
-						</div>
-					</dialog>
-					<dialog id="ttsEvaluation" class="rd-modal" aria-labelledby="ttsEvaluationTitle">
-						<div class="rd-modal-head">
-							<div>
-								<p class="rd-label">Evaluation</p>
-								<h3 id="ttsEvaluationTitle">How we measure on public benchmarks against open-source competitors</h3>
-							</div>
-							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
-						</div>
-						<div class="rd-modal-body" tabindex="-1" autofocus>
-							<p>Published numbers are rarely comparable, so we generate and score everything on our own hardware. We ran valkaTTS and seven openly released voice-cloning models on Seed-TTS-eval test-en: 1,088 sentences, each cloned from a short clip of a speaker none of the models was built for. Every model ran once per sentence at the settings its release recommends.</p>
-							<div class="tts-charts" id="ttsCharts"></div>
-							<h4 class="rd-notes-title">How this was measured</h4>
-							<ul class="rd-notes">
-								<li><b>Word error rate</b> is the Seed-TTS-eval measure: Whisper-large-v3 transcribes the output and the transcript is compared with the text. Curly apostrophes in the reference text are mapped to straight ones before scoring; this lowers every model's figure by 0.2 to 0.3 points.</li>
-								<li><b>Speaker similarity</b> is the Seed-TTS-eval SIM: the cosine between WavLM-large speaker embeddings of the output and of the reference clip.</li>
-								<li><b>Time to first audio</b> is the median time from the start of synthesis to the first chunk of audio in each model's streaming mode, one request at a time on an idle NVIDIA H100. Two of the eight models have no streaming mode. First chunks differ in length between models.</li>
-								<li>One sampling draw per model. On 1,088 short sentences, differences in word error rate below about 0.3 points are not evidence of a difference.</li>
-								<li>Our model used test-en as a validation set during fine-tuning. It was not trained on it.</li>
-								<li>Models: Qwen3-TTS-1.7B-Base, CosyVoice3-0.5B-2512, IndexTTS-2, AuK, AuK-Flash, VoxCPM2, ZONOS3-Mini.</li>
-							</ul>
 						</div>
 					</dialog>
 
