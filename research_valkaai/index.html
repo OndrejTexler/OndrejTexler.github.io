@@ -125,6 +125,8 @@
 		.rd-fig .m-ink { fill: var(--t-ink); }
 		.rd-fig .m-ref { fill: var(--t-ref); }
 		.rd-fig .m-loop { fill: var(--t-loop); }
+		.rd-fig .w-data { stroke: var(--t-muted); stroke-dasharray: 4 3; }
+		.rd-fig .m-data { fill: var(--t-muted); }
 		.rd-fig .route { fill: none; stroke: none; }
 		.rd-fig .dot { stroke: var(--t-surface); stroke-width: 2; }
 		.rd-fig .cell { fill: var(--t-surface); stroke: var(--t-loop); stroke-width: 1.25; transition: fill .15s; }
@@ -153,6 +155,10 @@
 		.rd .rd-modal b { font-weight: 600; color: var(--t-ink); }
 		.rd .rd-notes-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--t-rule); }
 		.rd .rd-notes { list-style: disc; margin: 10px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; max-width: 84ch; font-size: 13px; line-height: 1.55; }
+		/* Numbered stages inside a dialog */
+		.rd .rd-stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; counter-reset: stage; }
+		.rd .rd-stages li { counter-increment: stage; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--t-loop); padding-top: 12px; }
+		.rd .rd-stages li::before { content: 'Stage ' counter(stage); font: 600 11px/1.5 'Space Grotesk', 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
 		/* Bar rows inside a dialog: --name is the width of the label column, --f the position of the reference line (0 to 1) */
 		.rd .rd-bars { position: relative; margin-top: 8px; padding-top: 18px; display: grid; gap: 2px; }
 		.rd .rd-bar-row { display: grid; grid-template-columns: var(--name, 84px) 1fr 54px; align-items: center; column-gap: 8px; height: 22px; border-radius: 4px; font-size: 12px; color: var(--t-muted); }
@@ -195,9 +201,6 @@
 		#tts .tts-play:focus-visible, #tts .tts-wave:focus-visible { outline: 2px solid var(--t-loop); outline-offset: 2px; }
 		.rd-fig .wavebar { fill: var(--t-loop); fill-opacity: 0.18; transition: fill-opacity .2s; }
 		.rd-fig .wavebar.on { fill-opacity: 1; }
-		#tts .tts-stages { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; counter-reset: stage; }
-		#tts .tts-stages li { counter-increment: stage; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid var(--t-loop); padding-top: 12px; }
-		#tts .tts-stages li::before { content: 'Stage ' counter(stage); font: 600 11px/1.5 'Space Grotesk', 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-muted); }
 		#tts .tts-charts { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 28px; }
 		#tts .tts-chart { min-width: 0; }
 		#tts .tts-chart h4 { min-height: 2.7em; }
@@ -236,6 +239,25 @@
 		/* game commands = ink, in-context prompt = orange, generated motion tokens = blue */
 		#mgpt .mgpt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(247, 246, 242, 0.18); pointer-events: none; }
 		#mgpt .mgpt-bar > span { display: block; width: 0; height: 100%; background: #8EA3FF; }
+
+		/* ---------- Research direction: World Models ---------- */
+		/* the engine's 3D state = ink, reference frame = orange, generated video = blue; the training-data path is dashed */
+		/* The reel stacks the picture to show over its input. The video element shows the top half; in a part that compares
+		   the two, a canvas draws both halves with a divider between them. */
+		#wm .rd-stage video { object-position: top; }
+		#wm .wm-cmp { position: absolute; inset: 0; }
+		#wm .wm-cmp[hidden] { display: none; }
+		#wm .wm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+		#wm .rd-hud.right { left: auto; right: 10px; }
+		#wm .wm-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+		#wm .wm-bar { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #F7F6F2; box-shadow: 0 0 0 1px rgba(18, 18, 18, 0.35); pointer-events: none; }
+		#wm .wm-knob { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 9999px; background: #F7F6F2; color: #121212; font-size: 11px; box-shadow: 0 2px 8px rgba(18, 18, 18, 0.45); }
+		#wm .wm-range:focus-visible + .wm-bar .wm-knob { outline: 2px solid #F7F6F2; outline-offset: 2px; }
+		#wm .wm-nums { margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; }
+		#wm .wm-nums > div { display: flex; flex-direction: column; }
+		#wm .wm-nums dt { order: 2; margin-top: 2px; font-size: 12px; line-height: 1.45; color: var(--t-muted); }
+		#wm .wm-nums dd { margin: 0; font: 700 22px/1.2 'Space Grotesk', 'Inter', sans-serif; font-variant-numeric: tabular-nums; color: var(--t-ink); }
+		#wm .wm-nums dd small { font-size: 14px; }
 
 		@media (prefers-reduced-motion: reduce) { .rd-fig .box, .rd-fig .cell, .rd-fig .wavebar, .tts-wave rect, #tts .tts-play, .rd .rd-chip, .rd .rd-ctrl button, .rd-fig .noisy-cell, #mfm .mfm-seg::before { transition: none; } }
 	</style>
@@ -1095,27 +1117,260 @@
 
 				</article>
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
-					<div class="relative aspect-video overflow-hidden bg-valka-black">
+				<!-- The one direction that is still a card spans the grid: video on the left, text on the right -->
+				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2 lg:flex-row">
+					<div class="relative aspect-video overflow-hidden bg-valka-black lg:w-1/2 lg:shrink-0">
 						<video src="res/facial_expression.mp4" autoplay muted loop playsinline class="h-full w-full object-cover"></video>
 					</div>
-					<div class="flex flex-1 flex-col p-6">
+					<div class="flex flex-1 flex-col p-6 lg:justify-center lg:p-8">
 						<h3 class="font-display text-lg font-semibold text-valka-black dark:text-valka-white">Facial Expression Control</h3>
 						<p class="mt-2 text-sm leading-relaxed">Fine-grained, disentangled control of facial expressions in synthesized portrait video.</p>
-						<div class="mt-auto flex flex-wrap gap-2 pt-4">
+						<div class="mt-4 flex flex-wrap gap-2">
 							<span class="rounded-full bg-valka-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-valka-black dark:text-valka-orange">1 patent pending</span>
 						</div>
 					</div>
 				</article>
 
-				<article class="flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10">
-					<div class="relative aspect-video overflow-hidden bg-valka-black">
-						<video src="res/world_models.mp4" autoplay muted loop playsinline aria-label="World model simulation of a football match" class="h-full w-full object-cover"></video>
+				<!-- ===== World Models: one screen = teaser (watch) · abstract · method figure ===== -->
+				<article id="wm" class="rd scroll-mt-28 overflow-hidden rounded-2xl bg-white ring-1 ring-valka-grey1 dark:bg-valka-white/5 dark:ring-valka-white/10 md:col-span-2">
+					<div class="p-5 sm:p-6">
+
+						<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+							<div class="min-w-0 flex-1 basis-[26rem]">
+								<h3 class="font-display text-sm font-semibold uppercase tracking-[0.2em] text-valka-blue-light sm:text-base">Sports generation via world model concepts</h3>
+								<p class="mt-1 text-sm leading-relaxed [text-wrap:balance]">Long-horizon photorealistic simulation of complex, multi-agent dynamics.</p>
+							</div>
+							<dl class="grid w-full grid-cols-3 gap-x-4 sm:w-auto sm:grid-cols-[repeat(3,7.75rem)] sm:gap-x-6">
+								<div class="flex flex-col" title="Game engine: 3,600 of 3,600 frames captured at 60.0 fps in a one-minute probe, with zero drops.">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">engine frames with exact 3D state, zero drops</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">60<span class="text-base">&nbsp;fps</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">ball re-projection error after frame alignment</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">0.2–1.3<span class="text-base">&nbsp;px</span></dd>
+								</div>
+								<div class="flex flex-col">
+									<dt class="order-2 mt-0.5 text-[11px] leading-snug text-valka-grey3 dark:text-valka-grey2">per generated block of broadcast video</dt>
+									<dd class="font-display text-2xl font-bold tabular-nums text-valka-black dark:text-valka-white">12<span class="text-base">&nbsp;frames</span></dd>
+								</div>
+							</dl>
+						</header>
+
+						<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+
+							<!-- 1/3 · Teaser: a reel of the system's parts; the note beside "Watch" says what the part on screen shows, and where a part has an input a divider compares it with the generated video -->
+							<section aria-label="Video samples" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
+									<p id="wmCaption" class="min-h-[2rem] text-xs leading-4 text-valka-grey3 dark:text-valka-grey2 sm:min-h-0">The game engine, drawn from its numeric state alone.</p>
+								</div>
+								<div class="rd-stage">
+									<video id="wmVideo" src="res/wm/reel.mp4" poster="res/wm/reel.jpg" muted loop playsinline preload="metadata" aria-label="Reel of the tennis world model: the game engine, stylized and photoreal rendering of its picture, and a segmentation map turned into video"></video>
+									<div id="wmCmp" class="wm-cmp" hidden>
+										<canvas id="wmCanvas" class="wm-canvas" width="960" height="540" aria-hidden="true"></canvas>
+										<div class="rd-hud"><span id="wmTagA">input</span></div>
+										<div class="rd-hud right"><span id="wmTagB">generated</span></div>
+										<input id="wmRange" class="wm-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Divider between the input and the generated video">
+										<div id="wmBar" class="wm-bar"><span class="wm-knob"><i class="fas fa-left-right"></i></span></div>
+									</div>
+									<div class="rd-ctrl">
+										<button id="wmPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
+									</div>
+								</div>
+								<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Parts of the reel, in order; choose one to jump to it">
+									<button type="button" class="rd-chip" data-part="0" aria-current="true">Game engine</button>
+									<button type="button" class="rd-chip" data-part="1" aria-current="false">Stylized &amp; photoreal rendering</button>
+									<button type="button" class="rd-chip" data-part="2" aria-current="false">Segmentation map</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Abstract -->
+							<section class="flex min-w-0 flex-col lg:col-span-5">
+								<h4 class="rd-label text-valka-black dark:text-valka-white">Abstract</h4>
+								<p class="mt-2 text-sm leading-relaxed">
+									Our tennis world model splits a broadcast into <span class="font-semibold text-valka-black dark:text-valka-white">three parts that can be built, measured and swapped independently</span>.
+									A <span class="font-semibold text-valka-black dark:text-valka-white">game engine</span> runs autonomous AI-vs-AI matches and, for every frame, exposes the exact 3D state: the ball, 19 joints and a racket per player, and the camera pose.
+									A numerical encoder passes that state to a <span class="font-semibold text-valka-black dark:text-valka-white">neural renderer</span>, a frozen video diffusion backbone with a zero-initialized control encoder and rank-16 LoRA adapters, which generates the broadcast in blocks of 12 frames.
+									A <span class="font-semibold text-valka-black dark:text-valka-white">perception pipeline</span> reads real broadcasts into court lines, ball track, player keypoints and camera, which gives the renderer its training data.
+									Together they produce multi-modal matches from pre-set conditions: broadcast video, 3D state and odds, in near real time.
+								</p>
+								<div class="rd-more">
+									<button type="button" class="rd-more-btn" data-modal="wmEngine">Engine Details</button>
+									<button type="button" class="rd-more-btn" data-modal="wmRenderer">Renderer Details</button>
+								</div>
+							</section>
+
+							<!-- 1/3 · Method figure -->
+							<figure class="min-w-0 lg:col-span-12">
+								<div class="overflow-x-auto rounded-xl bg-valka-white ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10">
+									<div class="min-w-[840px] px-4 py-3">
+										<svg id="wmFig" class="rd-fig block h-auto w-full" viewBox="0 0 1080 250" role="img" aria-labelledby="wmFigCap">
+											<defs>
+												<marker id="wmArInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="wmArRef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ref" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="wmArLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-loop" d="M0 1 L10 5 L0 9 z"/></marker>
+												<marker id="wmArData" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="m-data" d="M0 1 L10 5 L0 9 z"/></marker>
+											</defs>
+
+											<!-- the part that repeats for every block -->
+											<rect class="loop-region" x="344" y="4" width="514" height="182" rx="10"/>
+											<text class="wl t-loop" x="358" y="21">block-causal renderer<tspan id="wmBlock"></tspan></text>
+
+											<!-- legend -->
+											<line class="wire w-ref" x1="872" y1="13" x2="896" y2="13"/><text class="sub" x="904" y="16.5">Reference: once per stream</text>
+											<line class="wire w-ink" x1="872" y1="31" x2="896" y2="31"/><text class="sub" x="904" y="34.5">3D state: every frame</text>
+											<line class="wire w-loop" x1="872" y1="49" x2="896" y2="49"/><text class="sub" x="904" y="52.5">Video: block after block</text>
+											<line class="wire w-data" x1="872" y1="67" x2="896" y2="67"/><text class="sub" x="904" y="70.5">Training data</text>
+
+											<!-- wires (drawn first so the moving dots pass over them and disappear behind the boxes) -->
+											<path class="wire w-ref" d="M166 51 H191" marker-end="url(#wmArRef)"/>
+											<path class="wire w-ref" d="M332 51 H359" marker-end="url(#wmArRef)"/>
+											<path class="wire w-ink" d="M166 144 H191" marker-end="url(#wmArInk)"/>
+											<path class="wire w-ink" d="M332 144 H359" marker-end="url(#wmArInk)"/>
+											<path class="wire w-loop" d="M450 72 V115" marker-end="url(#wmArLoop)"/>
+											<path class="wire w-loop" d="M560 144 H649" marker-end="url(#wmArLoop)"/>
+											<path class="wire w-loop" d="M705 116 V96 H520 V115" marker-end="url(#wmArLoop)"/>
+											<path class="wire w-loop" d="M760 144 H899" marker-end="url(#wmArLoop)"/>
+											<path class="wire w-loop" d="M800 144 V51 H541" marker-end="url(#wmArLoop)"/>
+											<circle class="m-loop" cx="800" cy="144" r="3"/>
+											<path class="wire w-loop" d="M960 172 V189" marker-end="url(#wmArLoop)"/>
+											<path class="wire w-data" d="M166 221 H191" marker-end="url(#wmArData)"/>
+											<path class="wire w-data" d="M392 221 H425" marker-end="url(#wmArData)"/>
+											<path class="wire w-data" d="M501 200 V173" marker-end="url(#wmArData)"/>
+
+											<!-- routes the animated dots follow -->
+											<path class="route" id="wmRRef" d="M166 51 H360"/>
+											<path class="route" id="wmRState" d="M166 144 H360"/>
+											<path class="route" id="wmRRead" d="M450 72 V116"/>
+											<path class="route" id="wmRVel" d="M560 144 H650"/>
+											<path class="route" id="wmRNext" d="M705 116 V96 H520 V116"/>
+											<path class="route" id="wmROut" d="M760 144 H960 V190"/>
+											<path class="route" id="wmRWrite" d="M760 144 H800 V51 H540"/>
+											<g id="wmDots"></g>
+
+											<!-- reference path: the first real frame becomes the sink of every cache -->
+											<rect class="box" id="wmBRef" x="16" y="30" width="150" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="91" y="48" text-anchor="middle">Reference frame</text>
+											<text class="sub" x="91" y="63" text-anchor="middle">first real frame</text>
+											<rect class="box" id="wmBEnc" x="192" y="30" width="140" height="42" rx="6" style="--on: var(--t-ref)"/>
+											<text x="262" y="48" text-anchor="middle">VAE encoder</text>
+											<text class="sub" x="262" y="63" text-anchor="middle">once per stream</text>
+											<rect class="box" id="wmBCache" x="360" y="30" width="180" height="42" rx="6" style="--on: var(--t-loop)"/>
+											<text x="450" y="48" text-anchor="middle">KV caches</text>
+											<text class="sub" x="450" y="63" text-anchor="middle">sink + latest chunks</text>
+											<text class="wl t-loop" x="670" y="44" text-anchor="middle">clean chunk c, written to the caches</text>
+
+											<!-- game engine: its 3D state steers the renderer -->
+											<rect class="box" id="wmBSim" x="16" y="116" width="150" height="56" rx="6"/>
+											<text x="91" y="141" text-anchor="middle">Game engine</text>
+											<text class="sub" x="91" y="157" text-anchor="middle">AI-vs-AI matches · 60 Hz</text>
+											<rect class="box" id="wmBTraj" x="192" y="116" width="140" height="56" rx="6"/>
+											<text x="262" y="141" text-anchor="middle">Trajectory encoder</text>
+											<text class="sub" x="262" y="157" text-anchor="middle">ball + pose tracks</text>
+											<text class="wl" x="174" y="188" text-anchor="middle">3D state: ball · joints · rackets · camera</text>
+
+											<!-- denoising loop -->
+											<rect class="box" id="wmBDit" x="360" y="116" width="200" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="460" y="141" text-anchor="middle">Video diffusion transformer</text>
+											<text class="sub" x="460" y="157" text-anchor="middle">frozen backbone + rank-16 LoRA</text>
+											<rect class="box" id="wmBEuler" x="650" y="116" width="110" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="705" y="141" text-anchor="middle">Euler step</text>
+											<text class="sub" x="705" y="157" text-anchor="middle">x + Δσ · v</text>
+											<text class="wl t-loop" x="604.5" y="136" text-anchor="middle">velocity</text>
+											<text class="wl t-loop" x="612" y="90" text-anchor="middle">next denoising step</text>
+											<text class="wl t-loop" x="808" y="160">clean</text>
+											<text class="wl t-loop" x="808" y="173">chunk</text>
+
+											<!-- decoder and output -->
+											<rect class="box" id="wmBDec" x="900" y="116" width="120" height="56" rx="6" style="--on: var(--t-loop)"/>
+											<text x="960" y="141" text-anchor="middle">VAE decoder</text>
+											<text class="sub" x="960" y="157" text-anchor="middle">12 frames per block</text>
+											<g id="wmFrames">
+												<rect class="cell" x="878" y="192" width="10" height="16" rx="2"/><rect class="cell" x="892" y="192" width="10" height="16" rx="2"/><rect class="cell" x="906" y="192" width="10" height="16" rx="2"/><rect class="cell" x="920" y="192" width="10" height="16" rx="2"/>
+												<rect class="cell" x="934" y="192" width="10" height="16" rx="2"/><rect class="cell" x="948" y="192" width="10" height="16" rx="2"/><rect class="cell" x="962" y="192" width="10" height="16" rx="2"/><rect class="cell" x="976" y="192" width="10" height="16" rx="2"/>
+												<rect class="cell" x="990" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1004" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1018" y="192" width="10" height="16" rx="2"/><rect class="cell" x="1032" y="192" width="10" height="16" rx="2"/>
+											</g>
+											<text class="sub" x="960" y="224" text-anchor="middle">generated broadcast</text>
+
+											<!-- training data: perception reads real broadcasts into the rallies that train the renderer -->
+											<rect class="box" id="wmBReal" x="16" y="200" width="150" height="42" rx="6"/>
+											<text x="91" y="218" text-anchor="middle">Real broadcasts</text>
+											<text class="sub" x="91" y="233" text-anchor="middle">recorded matches</text>
+											<rect class="box" id="wmBPerc" x="192" y="200" width="200" height="42" rx="6"/>
+											<text x="292" y="218" text-anchor="middle">Perception</text>
+											<text class="sub" x="292" y="233" text-anchor="middle">court · ball · keypoints · camera</text>
+											<rect class="box" id="wmBData" x="426" y="200" width="150" height="42" rx="6"/>
+											<text x="501" y="218" text-anchor="middle">Labeled rallies</text>
+											<text class="sub" x="501" y="233" text-anchor="middle">train the renderer</text>
+										</svg>
+									</div>
+								</div>
+								<figcaption class="mt-3 flex items-start gap-3 text-xs leading-relaxed text-valka-grey3 dark:text-valka-grey2">
+									<p id="wmFigCap" class="flex-1">
+										<span class="font-semibold text-valka-black dark:text-valka-white">Method Figure.</span>
+										The tennis world model at inference. The game engine plays AI-vs-AI matches and exposes the exact 3D state of every frame; a trajectory encoder turns its ball and pose tracks into features for the renderer.
+										A block-causal video diffusion transformer denoises each block of 12 frames in a few Euler steps while it reads KV caches of a reference sink frame and the latest chunks, and the VAE decodes the clean chunk into broadcast frames.
+										Dashed: perception reads real broadcasts into the labeled rallies that train the renderer.
+									</p>
+									<button id="wmFigToggle" type="button" aria-label="Pause figure animation" class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-valka-grey1 text-[10px] text-valka-grey3 transition hover:border-valka-blue hover:text-valka-blue dark:border-valka-white/10 dark:text-valka-grey2 dark:hover:border-valka-blue-light dark:hover:text-valka-blue-light"><i class="fas fa-pause"></i></button>
+								</figcaption>
+							</figure>
+
+						</div>
 					</div>
-					<div class="flex flex-1 flex-col p-6">
-						<h3 class="font-display text-lg font-semibold text-valka-black dark:text-valka-white">World Models</h3>
-						<p class="mt-2 text-sm leading-relaxed">Long-horizon simulation of complex, multi-agent dynamics via world-model concepts.</p>
-					</div>
+
+					<!-- More detail, opened from the buttons under the abstract -->
+					<dialog id="wmEngine" class="rd-modal" aria-labelledby="wmEngineTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Engine details</p>
+								<h3 id="wmEngineTitle">How the game engine runs a match and what it exposes</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>The game engine is our tennis simulator with AI players on both sides. It runs matches back to back and, for every frame it shows, exposes the exact 3D state that steers the renderer. It has six stages, watched over by a health supervisor.</p>
+							<ol class="rd-stages">
+								<li><h4>Simulation environment</h4><p>Our tennis simulator; AI players control both sides. It runs at 60&nbsp;Hz and 1280×720.</p></li>
+								<li><h4>State and pose extraction</h4><p>The ball, 19 joints per player, the rackets, and the camera pose and cuts are read out for every frame shown, in about 0.3&nbsp;ms per frame.</p></li>
+								<li><h4>Agents and strength control</h4><p>Each player has a hidden strength <i>s</i> ~ <i>N</i>(0.5, 0.12²), applied through a reaction-delay handicap. The odds have to learn <i>s</i> from play.</p></li>
+								<li><h4>Director</h4><p>Sets the roster of each match and the intermissions. The successor match is warmed up and parked, then put on air.</p></li>
+								<li><h4>Streaming and failover</h4><p>Seamless dual-slot cuts on one stream. If a host is lost, a second host takes over: 10.8&nbsp;s in a local test.</p></li>
+								<li><h4>Outputs</h4><p>A live broadcast with a state feed; match-win probability from an exact Markov model with a Beta posterior; and odds for 10 markets, repriced in-rally at up to 10&nbsp;Hz.</p></li>
+							</ol>
+							<h4 class="rd-notes-title">Health supervision</h4>
+							<p>An on-host supervisor and an outside-in probe monitor stages 1 to 5 (on-air frame rate, frozen match, successor, names, odds, camera, battery, network) and cut, restart or restore automatically.</p>
+							<h4 class="rd-notes-title">Measured</h4>
+							<dl class="wm-nums">
+								<div><dt>frames captured at 60.0&nbsp;fps, zero drops (1-min probe)</dt><dd>3,600<small>/3,600</small></dd></div>
+								<div><dt>ball re-projection error after frame alignment</dt><dd>0.2–1.3<small>&nbsp;px</small></dd></div>
+								<div><dt>max playlist age across seamless slot cuts</dt><dd>≤&nbsp;3.1<small>&nbsp;s</small></dd></div>
+								<div><dt>host loss to second host live (local test)</dt><dd>10.8<small>&nbsp;s</small></dd></div>
+							</dl>
+						</div>
+					</dialog>
+					<dialog id="wmRenderer" class="rd-modal narrow" aria-labelledby="wmRendererTitle">
+						<div class="rd-modal-head">
+							<div>
+								<p class="rd-label">Renderer details</p>
+								<h3 id="wmRendererTitle">How the renderer generates a broadcast chunk by chunk</h3>
+							</div>
+							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
+						</div>
+						<div class="rd-modal-body" tabindex="-1" autofocus>
+							<p>The renderer is a frozen video diffusion backbone with a zero-initialized control encoder and rank-16 LoRA adapters. It generates the broadcast one chunk of 12 frames at a time, steered by the ball and pose tracks that the engine's 3D state gives for that chunk.</p>
+							<h4 class="rd-notes-title">One chunk, step by step</h4>
+							<ul class="rd-notes">
+								<li><b>Conditioning.</b> A trajectory encoder turns the ball and pose tracks of the chunk into track features, which are added to the video tokens token by token, on the same latent grid.</li>
+								<li><b>Denoising.</b> The transformer blocks combine block-causal self-attention, cross-attention to a text prompt and a feed-forward layer, modulated by the noise level σ of the step. The model predicts a velocity <i>v</i>, and an Euler step updates the chunk, <i>x</i> ← <i>x</i> + Δσ · <i>v</i>. This repeats for each denoising step.</li>
+								<li><b>Memory.</b> One KV cache per denoising step holds a sink and the latest chunks. The sink is the first real frame, encoded by the VAE in one pass at σ = 0. When a new chunk is written, the oldest one is dropped; the sink never is.</li>
+								<li><b>Decoding.</b> After the last step, the VAE decoder turns the clean chunk into frames.</li>
+							</ul>
+							<h4 class="rd-notes-title">Training data</h4>
+							<p>The perception pipeline, one set of frozen models, reads real broadcasts into court lines, ball track, player keypoints and camera. The labeled rallies it produces train the renderer.</p>
+						</div>
+					</dialog>
+
 				</article>
 
 				<!-- ===== Emotion-enabled Text-to-Speech: one screen = teaser (listen) · abstract · method figure ===== -->
@@ -1324,7 +1579,7 @@
 						</div>
 						<div class="rd-modal-body" tabindex="-1" autofocus>
 							<p>All four stages run on our own training code. When a paper offers something the model needs, we implement it, measure it on our own test sets, and keep it only if the numbers and a blind listening test agree. Each stage starts from the weights of the one before.</p>
-							<ol class="tts-stages">
+							<ol class="rd-stages">
 								<li><h4>Pretraining</h4><p>The model starts from random weights and learns from a large multi-speaker speech corpus.</p><p><b>Purpose:</b> the basics. Reading text aloud, holding a voice, and ending where the sentence ends.</p></li>
 								<li><h4>Fine-tuning on clean speech</h4><p>A short pass over a curated set of clean recordings.</p><p><b>Purpose:</b> move the model's default output from the average of a large, uneven corpus toward studio quality.</p></li>
 								<li><h4>Guidance and model-size distillation</h4><p>Guidance makes the output follow the text and the voice more closely, but it doubles the computation at every step, and a larger model is slower to serve. Distillation trains a student model to reproduce the guided behavior of its teacher in a single pass, and the student can be smaller than the teacher.</p><p><b>Purpose:</b> keep the quality of a large, guided model at a cost that real-time streaming allows.</p></li>
@@ -2161,7 +2416,7 @@
 			}
 			btn.addEventListener('click', toggle);
 			video.addEventListener('click', toggle);
-			['play', 'pause', 'seeked', 'loadeddata'].forEach(function (ev) {
+			['play', 'pause', 'seeked', 'loadeddata', 'canplay'].forEach(function (ev) {
 				video.addEventListener(ev, function () { setButton(); redraw(); });
 			});
 			if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(stage); else window.addEventListener('resize', redraw);
@@ -2345,6 +2600,114 @@
 				restart: function () { emitted = 0; setFrames(0); },
 				// still: every frame of the output strip filled
 				still: function () { setFrames(frames.length); stepLabel.textContent = ''; }
+			});
+		})();
+
+		// ---------- World Models: the reel and its input / generated divider ----------
+		// One recording of 960×1080: the top half is the picture to show and, in a part that compares, the bottom half is
+		// its input. The video element itself shows the top half. In a comparing part a canvas draws the generated picture
+		// with the input over it left of a divider, which sweeps on its own until it is dragged.
+		(function () {
+			var root = document.getElementById('wm');
+			if (!root) return;
+
+			// t: start of the part, in seconds. cmp: the labels of the input and of the generated side. subs: [start, name] of
+			// each clip inside a comparing part; the sweep of the divider restarts with every clip.
+			var PARTS = [
+				{ t: 0, cap: 'The game engine, drawn from its numeric state alone.' },
+				{ t: 14, cmp: ['input', 'generated'],
+					subs: [[14, 'photoreal'], [18.458, 'desert clay'], [21.875, 'cyberpunk'], [25.875, 'claymation'], [29.875, 'anime'], [33.875, 'electric funky'], [37.708, 'ink & watercolor'], [41.708, 'winter blizzard'], [45.708, '1985 VHS']],
+					cap: 'Stylized and photoreal rendering of the engine’s picture. Drag the divider to compare.' },
+				{ t: 49.667, cmp: ['segmentation map', 'generated'], subs: [[49.667, ''], [56.25, '']],
+					cap: 'A segmentation map drives the renderer. Drag the divider to compare.' }
+			];
+			var END = 59.667;   // length of the recording
+			var EDGE = 0.08;    // a comparing part is not drawn in its first and last frames, where the clock and the picture can disagree
+			var SWEEP = 4.5;    // seconds for the divider to go across and back
+
+			var video = document.getElementById('wmVideo'), cmp = document.getElementById('wmCmp');
+			var canvas = document.getElementById('wmCanvas'), ctx = canvas.getContext('2d');
+			var range = document.getElementById('wmRange'), bar = document.getElementById('wmBar');
+			var tagA = document.getElementById('wmTagA'), tagB = document.getElementById('wmTagB'), caption = document.getElementById('wmCaption');
+			var chips = Array.prototype.slice.call(root.querySelectorAll('.rd-chip[data-part]'));
+			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			var part = -1, sub = -1, shown = false, manual = false, split = 0.5;
+
+			function setSplit(v) {
+				split = Math.max(0, Math.min(1, v));
+				bar.style.left = (split * 100) + '%';
+				range.value = split * 100;
+			}
+			function draw() {
+				var W = video.videoWidth, H = video.videoHeight / 2;
+				if (!W) return;
+				if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+				ctx.drawImage(video, 0, 0, W, H, 0, 0, W, H);                                    // the generated picture, everywhere
+				if (split > 0) ctx.drawImage(video, 0, H, W * split, H, 0, 0, W * split, H);     // its input, left of the divider
+			}
+
+			var teaser = rdVideoTeaser({
+				video: video, playBtn: document.getElementById('wmPlay'),
+				onFrame: function () {
+					var t = video.currentTime, k = 0;
+					while (k + 1 < PARTS.length && t >= PARTS[k + 1].t) k++;
+					var P = PARTS[k], end = k + 1 < PARTS.length ? PARTS[k + 1].t : END;
+					if (k !== part) {
+						part = k; sub = -1; manual = false;
+						chips.forEach(function (b, i) { b.setAttribute('aria-current', i === k); });
+						caption.textContent = P.cap;
+						if (P.cmp) tagA.textContent = P.cmp[0];
+					}
+					var on = !!P.cmp && t >= P.t + EDGE && t < end - EDGE && video.readyState >= 2;
+					if (on) {
+						var s = 0;
+						while (s + 1 < P.subs.length && t >= P.subs[s + 1][0]) s++;
+						if (s !== sub) { sub = s; tagB.textContent = P.cmp[1] + (P.subs[s][1] ? ' · ' + P.subs[s][1] : ''); }
+						if (!manual && !reduce) setSplit(0.5 + 0.4 * Math.cos((t - P.subs[s][0]) / SWEEP * 2 * Math.PI));
+						draw();
+					}
+					if (on !== shown) { shown = on; cmp.hidden = !on; }
+				}
+			});
+
+			range.addEventListener('input', function () { manual = true; setSplit(range.value / 100); if (shown) draw(); });
+			chips.forEach(function (b, i) { b.addEventListener('click', function () { teaser.seek(PARTS[i].t + 0.05); }); });
+		})();
+
+		// ---------- World Models: method figure animation ----------
+		// The reference frame is read once. Then every block repeats: the engine's 3D state is encoded, a few denoising
+		// steps read the caches and update the chunk, and the clean chunk is decoded and written to the caches.
+		(function () {
+			var fig = document.getElementById('wmFig');
+			if (!fig) return;
+
+			var $ = function (id) { return document.getElementById(id); };
+			var blockLabel = $('wmBlock');
+			var frames = Array.prototype.slice.call(fig.querySelectorAll('.cell'));
+			var BLOCKS = 2, STEPS = 3, FRAMES_PER_BLOCK = frames.length / BLOCKS;
+			var emitted = 0;
+
+			var steps = [{ dur: 2200, routes: [['wmRRef', 'ref']], on: ['wmBRef', 'wmBEnc', 'wmBCache'] }];
+			for (var c = 1; c <= BLOCKS; c++) {
+				steps.push({ block: c, dur: 1100, routes: [['wmRState', 'state']], on: ['wmBSim', 'wmBTraj'] });
+				for (var i = 1; i <= STEPS; i++) {
+					steps.push({ block: c, step: i, dur: 800, routes: [['wmRRead', 'loop']], on: ['wmBCache', 'wmBDit'] });
+					steps.push({ block: c, step: i, dur: 550, routes: [['wmRVel', 'loop']], on: ['wmBEuler'] });
+					if (i < STEPS) steps.push({ block: c, step: i, dur: 700, routes: [['wmRNext', 'loop']], on: ['wmBEuler', 'wmBDit'] });
+				}
+				steps.push({ block: c, dur: 1300, emit: true, routes: [['wmROut', 'loop'], ['wmRWrite', 'loop']], on: ['wmBDec', 'wmBCache'] });
+			}
+			function setFrames(n) { frames.forEach(function (cell, k) { cell.classList.toggle('on', k < n); }); }
+
+			rdAnimateFigure({
+				fig: fig, dots: $('wmDots'), toggle: $('wmFigToggle'), steps: steps,
+				colors: { state: 'var(--t-ink)', ref: 'var(--t-ref)', loop: 'var(--t-loop)' },
+				enter: function (s) { blockLabel.textContent = s.block ? ' · block c = ' + s.block + (s.step ? ', step i = ' + s.step : '') : ''; },
+				progress: function () {},
+				done: function (s) { if (s.emit) { emitted++; setFrames(emitted * FRAMES_PER_BLOCK); } },
+				restart: function () { emitted = 0; setFrames(0); },
+				// still: every frame of the output strip filled
+				still: function () { setFrames(frames.length); blockLabel.textContent = ''; }
 			});
 		})();
 	</script>
