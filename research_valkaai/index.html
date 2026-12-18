@@ -777,10 +777,10 @@
 							<section aria-label="Motion sample" class="flex min-w-0 flex-col justify-between gap-3 rounded-xl bg-valka-white p-4 ring-1 ring-valka-grey1 dark:bg-valka-black/50 dark:ring-valka-white/10 sm:px-5 lg:col-span-7">
 								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 									<h4 class="rd-label text-valka-black dark:text-valka-white"><i class="fas fa-video mr-1.5 text-valka-grey3 dark:text-valka-grey2"></i>Watch</h4>
-									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">Generated pose, drawn over a static background image.</p>
+									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">Generated pose, drawn over a line sketch of the table.</p>
 								</div>
 								<div class="rd-stage">
-									<video id="mfmVideo" src="res/mfm/motion_teaser.mp4" poster="res/mfm/motion_teaser.jpg" muted loop playsinline preload="metadata" aria-label="Generated pose sequence of a blackjack dealer: dealing, responding to a player, hitting, revealing a card and discarding"></video>
+									<video id="mfmVideo" src="res/mfm/motion_teaser_black.mp4" poster="res/mfm/motion_teaser_black.jpg" muted loop playsinline preload="metadata" aria-label="Generated pose sequence of a blackjack dealer: dealing, responding to a player, hitting, revealing a card and discarding"></video>
 									<div class="rd-hud"><span id="mfmAction">Initial pose context</span><span id="mfmCond">8 frames</span></div>
 									<div class="rd-ctrl">
 										<button id="mfmPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
@@ -935,7 +935,7 @@
 							<button type="button" class="rd-modal-close" aria-label="Close">&times;</button>
 						</div>
 						<div class="rd-modal-body" tabindex="-1" autofocus>
-							<p>The example is a 21-second sequence of a blackjack dealer at 30 frames per second. Eight frames of pose context start it, and the model generates the 630 frames that follow, window after window, each window continuing from the last clean poses of the one before. Sampling integrates the velocity field with 50 Euler steps, a classifier-free guidance scale of 2.5 and a timestep shift of 2. Only the pose is generated: the background is a static image. These are the settings of this example, not a speed measurement.</p>
+							<p>The example is a 21-second sequence of a blackjack dealer at 30 frames per second. Eight frames of pose context start it, and the model generates the 630 frames that follow, window after window, each window continuing from the last clean poses of the one before. Sampling integrates the velocity field with 50 Euler steps, a classifier-free guidance scale of 2.5 and a timestep shift of 2. Only the pose is generated: the table is a line sketch added for reference. These are the settings of this example, not a speed measurement.</p>
 							<h4 class="rd-notes-title">The action timeline that drives the example</h4>
 							<div class="rd-bars" id="mfmGantt"></div>
 							<h4 class="rd-notes-title">What the model contributes</h4>
@@ -983,7 +983,7 @@
 									<p class="text-xs text-valka-grey3 dark:text-valka-grey2">A whole round, generated one command at a time.</p>
 								</div>
 								<div class="rd-stage">
-									<video id="mgptVideo" src="res/mgpt/motion_teaser.mp4" poster="res/mgpt/motion_teaser.jpg" muted loop playsinline preload="metadata" aria-label="Generated motion of a blackjack dealer through one round, drawn as a 2D skeleton with the positions of the cards"></video>
+									<video id="mgptVideo" src="res/mgpt/motion_teaser_black.mp4" poster="res/mgpt/motion_teaser_black.jpg" muted loop playsinline preload="metadata" aria-label="Generated motion of a blackjack dealer through one round, drawn as a 2D skeleton with the positions of the cards"></video>
 									<div class="rd-ctrl">
 										<button id="mgptRestart" type="button" aria-label="Restart video"><i class="fas fa-rotate-left"></i></button>
 										<button id="mgptPlay" type="button" aria-label="Play video"><i class="fas fa-play"></i></button>
