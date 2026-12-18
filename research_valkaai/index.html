@@ -2087,9 +2087,10 @@
 				<span class="h-px flex-1 bg-gradient-to-r from-valka-blue-light/60 to-transparent"></span>
 			</div>
 
-			<div class="grid gap-12 lg:grid-cols-5">
+			<!-- Two columns: the pitch on the left, how to apply on the right. The list of open roles is kept below but hidden. -->
+			<div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
 
-				<div class="lg:col-span-2">
+				<div>
 					<p class="text-base leading-relaxed">
 						ValkaAI’s research team strives for research efficiency and talent density.
 					</p>
@@ -2097,8 +2098,10 @@
 						As we continuously explore new research avenues, our team is growing. We are always looking for exceptional
 						researchers for full-time and internship roles, and actively seek research collaborations with top U.S. universities.
 					</p>
+				</div>
 
-					<div class="mt-8 rounded-2xl bg-valka-white/5 p-5 ring-1 ring-valka-white/10">
+				<div>
+					<div class="rounded-2xl bg-valka-white/5 p-5 ring-1 ring-valka-white/10">
 						<p class="text-xs font-semibold uppercase tracking-wider text-valka-grey2">How to apply</p>
 						<p class="mt-2 text-sm leading-relaxed">Send a short note about yourself, the role you're interested in, and a link to your CV, Google Scholar, or GitHub.</p>
 						<a href="mailto:ondrej.texler@valka.ai?subject=Research%20at%20ValkaAI" class="mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-valka-blue px-5 py-2.5 text-sm font-semibold text-valka-white transition hover:brightness-110">
@@ -2107,7 +2110,8 @@
 					</div>
 				</div>
 
-				<div class="lg:col-span-3">
+				<!-- Open roles: hidden for now. Remove "hidden" to show the list again (it then needs its own row: lg:col-span-2). -->
+				<div class="hidden lg:col-span-2">
 					<p class="mb-4 text-xs font-semibold uppercase tracking-wider text-valka-grey2">Open roles</p>
 					<div class="divide-y divide-valka-white/10 overflow-hidden rounded-2xl bg-valka-white/5 ring-1 ring-valka-white/10">
 
